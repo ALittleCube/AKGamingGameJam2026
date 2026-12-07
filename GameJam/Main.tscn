@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cby3kc7rjwaml"]
+
+[ext_resource type="PackedScene" uid="uid://uq7npufwqtmq" path="res://Dialogue.tscn" id="1_glv2v"]
+
+[node name="Node" type="Node" unique_id=472277592]
+
+[node name="Dialogue" parent="." unique_id=546221206 instance=ExtResource("1_glv2v")]

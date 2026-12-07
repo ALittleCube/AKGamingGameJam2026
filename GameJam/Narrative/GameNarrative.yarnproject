@@ -1,0 +1,10 @@
+{
+    "baseLanguage": "en",
+    "projectFileVersion": 5,
+    "sourceFiles": [
+        "**/*.yarn"
+    ],
+    "definitions": [
+        "${workspaceRoot}/Narrative/GameNarrative.ysls.json"
+    ]
+}

@@ -1,0 +1,38 @@
+title: Start
+---
+Hello there. This thing is working now. Kind of.
+Are you happy to be here?
+-> Yes, this place is lovely.
+	Narrator: Lovely it is.
+-> It'd be happier in my bed, to be honest.
+	Narrator: Understandable. Beds tend to be made for comfort.
+	
+<<jump Narrator>>
+===
+
+title: Narrator
+---
+-> Wait, if you are the narrator, who was talking to me before?
+	Are you talking about me?
+Narrator: Who exactly are you talking about?
+Narrator: Ah, could it be? But I am supposed to be the only voice in your head. 
+Narrator: This is getting interesting.
+I am God by the way.
+-> I am mildly confused.
+	<<jump Confusion>>
+-> And who is that over there?
+	<<jump GreetingsTraveler>>
+===
+
+title: Confusion
+---
+Narrator: Nothing to be confused about really.
+And if you still are, maybe talk to that person over there.
+<<jump GreetingsTraveler>>
+===
+
+title: GreetingsTraveler
+---
+Random Person: Greetings Traveler!
+-> I think I might be going crazy here Q.Q
+===

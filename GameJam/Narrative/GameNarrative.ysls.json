@@ -1,0 +1,375 @@
+{
+  "commands": [
+    {
+      "async": true,
+      "definitionName": "_cmd_wait",
+      "documentation": "Pauses the dialogue for the given number of seconds.",
+      "fileName": "dialogue_runner.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 39,
+          "line": 1913
+        },
+        "start": {
+          "character": 0,
+          "line": 1897
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "How long to wait, in seconds.",
+          "isParamsArray": false,
+          "name": "duration",
+          "type": "number"
+        }
+      ],
+      "yarnName": "wait"
+    }
+  ],
+  "functions": [
+    {
+      "async": false,
+      "definitionName": "abs",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "abs"
+    },
+    {
+      "async": false,
+      "definitionName": "sign",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "sign"
+    },
+    {
+      "async": false,
+      "definitionName": "clamp",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p2",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "clamp"
+    },
+    {
+      "async": false,
+      "definitionName": "lerp",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p2",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "lerp"
+    },
+    {
+      "async": false,
+      "definitionName": "inverse_lerp",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p2",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "inverse_lerp"
+    },
+    {
+      "async": false,
+      "definitionName": "smoothstep",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p2",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "smoothstep"
+    },
+    {
+      "async": false,
+      "definitionName": "pow",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "pow"
+    },
+    {
+      "async": false,
+      "definitionName": "sqrt",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "sqrt"
+    },
+    {
+      "async": false,
+      "definitionName": "wrap",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p2",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "wrap"
+    },
+    {
+      "async": false,
+      "definitionName": "mod",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": false,
+          "name": "p1",
+          "type": "number"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "mod"
+    },
+    {
+      "async": false,
+      "definitionName": "plural",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": true,
+          "name": "p1",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "string"
+      },
+      "yarnName": "plural"
+    },
+    {
+      "async": false,
+      "definitionName": "ordinal",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "number"
+        },
+        {
+          "isParamsArray": true,
+          "name": "p1",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "string"
+      },
+      "yarnName": "ordinal"
+    },
+    {
+      "async": false,
+      "definitionName": "length",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "length"
+    },
+    {
+      "async": false,
+      "definitionName": "uppercase",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "string"
+      },
+      "yarnName": "uppercase"
+    },
+    {
+      "async": false,
+      "definitionName": "lowercase",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "string"
+      },
+      "yarnName": "lowercase"
+    },
+    {
+      "async": false,
+      "definitionName": "first_letter_caps",
+      "fileName": "",
+      "language": "gdscript",
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "p0",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "string"
+      },
+      "yarnName": "first_letter_caps"
+    }
+  ],
+  "version": 2
+}

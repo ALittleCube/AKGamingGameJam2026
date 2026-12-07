@@ -1,0 +1,14 @@
+[remap]
+
+importer="yarn_spinner.yarn_file"
+type="Resource"
+uid="uid://dfrfcllcutby3"
+path="res://.godot/imported/GameNarrative.yarn-94da876101f2c9e3367b916a7ae11370.res"
+
+[deps]
+
+source_file="res://Narrative/GameNarrative.yarn"
+dest_files=["res://.godot/imported/GameNarrative.yarn-94da876101f2c9e3367b916a7ae11370.res"]
+
+[params]
+
