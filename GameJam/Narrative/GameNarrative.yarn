@@ -1,38 +1,83 @@
 title: Start
 ---
-Hello there. This thing is working now. Kind of.
-Are you happy to be here?
--> Yes, this place is lovely.
-	Narrator: Lovely it is.
--> It'd be happier in my bed, to be honest.
-	Narrator: Understandable. Beds tend to be made for comfort.
-	
-<<jump Narrator>>
+<<declare $human = true>>
+<<declare $humanNr = 0>>
+
+<<if $human>>
+	<<if $humanNr == 0>>
+		<<jump ResearchIntern>>
+	<<elseif $humanNr == 1>>
+		<<jump Researcher>>
+	<<else>>
+		<<jump Engineer>>
+	<<endif>>	
+<<else>>
+	<<jump Object0>>
+<<endif>>
+
 ===
 
-title: Narrator
+title: ResearchIntern
 ---
--> Wait, if you are the narrator, who was talking to me before?
-	Are you talking about me?
-Narrator: Who exactly are you talking about?
-Narrator: Ah, could it be? But I am supposed to be the only voice in your head. 
-Narrator: This is getting interesting.
-I am God by the way.
--> I am mildly confused.
-	<<jump Confusion>>
--> And who is that over there?
-	<<jump GreetingsTraveler>>
+<<once>>
+Research Intern: AAAhh! Who are you? 
+Research Intern: Wait, are you here to save us? Finally. I was going crazy over here.
+-> Who did you think i was?
+	Research Intern: Oh, I don't know. One of those rogue construct or a walking corpse maybe. I wouldn't be surprised.
+-> No need to be scared.
+	Research Intern: Oh, I have learned there is need to be scared of everything. Especially experiments. They go wrong sometimes. Really wrong.
+
+Research Intern: You know, I was hoping to have an exciting, hands-on experience here. Perhaps this was a little too exciting for me.
+Research Intern: I... I think they died. My friends, I mean. Who were working here with me. i tried not to think about it too much. One of them got dragged along here because of me.
+Research Intern:...
+Research Intern: I don't think I'm of much use now. Maybe my superior could help you more. We can't really leave through the main hall.
+<<endonce>>
+
+Research Intern: I'm sorry I don't think I can be helpful right now.
+
 ===
 
-title: Confusion
+title: Researcher
 ---
-Narrator: Nothing to be confused about really.
-And if you still are, maybe talk to that person over there.
-<<jump GreetingsTraveler>>
+<<once>>
+Researcher: Oh, finally someone came. I thought we were all going to die here.
+
+-> What happened here?
+-> Are you okay?
+	Researcher: About as good as it gets with all that happened here.
+
+Researcher: Oh, where to start. The constructs broke loose. The machine holding the crystaline started malfunctioning. 
+Researcher: Apparently, if the crystaline interacts with certain matirials, it creates a toxic gas. So that got some of our people. 
+Researcher: Some of the engineers ran to force a lockdown, but the system had already reacted to the gas and the constructs changed the codes somehow. 
+Researcher: We were stuck here for 3 days, basically awaiting death. Good to know we weren't left to die.
+Researcher: You will get us out of here, right? We can't leave through the main hall, but the engineers should know another way out. Surely at least one of them is still alive.
+<<endonce>>
+
+Researcher: The secondary exit should lead us outside. The engineers must know.
+
 ===
 
-title: GreetingsTraveler
+title: Engineer
 ---
-Random Person: Greetings Traveler!
--> I think I might be going crazy here Q.Q
+<<once>>
+Engineer: Who...? You... How are you here?
+
+-> I repaired the door and walked in.
+	Engineer: No, that... Is that gas still there? It killed so many.
+-> I am a mechanic send to help you out.
+	Engineer: You were sent? Okay, then... We need to get out, before that gas kills us all.
+
+Engineer: I am the only one left here. The other two who managed to hide... They fought, and well... I wasn't part of the argument but... he was so angry I got scared. When he did that, I... 
+Engineer: No, that doesn't matter now. There should be at least someone with the researchers. I hope. If any of the gas is still around... the constructs should be gone at least...
+Engineer: No, focus, dammit. We have to leave. Through the back entrance. But it needs has a different mechanism. You'll need... wait, we don't have any spares of that screw type left...
+Engineer: I think one of the machines in the laboratory uses that kind. Try that one.
+<<endonce>>
+
+Engineer: To open the door to the back path, you need to get the clogs from the toolkit in the next room as well as a special screw. You'l have to get it from the machine at the laboratory. 
+
+===
+
+title: Object0
+---
+An object. You pick it up.
 ===
