@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://1v8a0bp15p58"]
+
+[ext_resource type="Script" uid="uid://flra500ihbix" path="res://addons/yarn_spinner/dialogue_runner.gd" id="1_lxuo2"]
+[ext_resource type="Resource" uid="uid://n5i8eo7bvpne" path="res://Narrative/GameNarrative.yarnproject" id="2_cwfwv"]
+[ext_resource type="Script" uid="uid://cph55j8gti5le" path="res://addons/yarn_spinner/ui/dialogue_view.gd" id="3_1sfgx"]
+
+[node name="YarnDialogueRunner" type="Node" unique_id=325844504]
+script = ExtResource("1_lxuo2")
+yarn_project = ExtResource("2_cwfwv")
+metadata/_custom_type_script = "uid://flra500ihbix"
+
+[node name="YarnDialogueView" type="CanvasLayer" parent="." unique_id=921652384 node_paths=PackedStringArray("dialogue_runner")]
+script = ExtResource("3_1sfgx")
+dialogue_runner = NodePath("..")
+metadata/_custom_type_script = "uid://cph55j8gti5le"
