@@ -1,37 +1,44 @@
 extends CharacterBody2D
 
-
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
 #YarnDialogRunner Variable um auf start zuzugreifen
 @onready var yarn_dialogue_runner: YarnDialogueRunner = $YarnDialogueRunner
 
+# Geschwindigkeit des Spielers
+const SPEED = 200.0
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+# Isometrische Bewegung
+func _physics_process(_delta: float) -> void:
 
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	# Eingabe aus der Input Map lesen
+	var input_direction := Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+        "move_down"
+	)
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+	# Normale WASD-Eingabe in isometrische Richtung umrechnen
+	#W = oben rechts; A = oben links; S = unten links; D = unten rechts
+	var iso_direction := Vector2(
+		input_direction.x - input_direction.y,
+		(input_direction.x + input_direction.y) *0.5
+	)
 
+	# Diagonale Bewegungen normalisieren
+	iso_direction = iso_direction.normalized()
+
+	# Bewegung festlegen
+	velocity = iso_direction * SPEED
+
+	# Bewegung inklusive Kollisionen ausführen
 	move_and_slide()
 
 
-#macht das man mit objekt interagieren kann 
-#und bei interaction dialog aufgerufen wird
+
+#temporär, wird später neu besser implementiert
+#collision für interaktionen mit Objekten und Dialogaufruf
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	#mach iwas das e als interactionsoption gezeigt wird
+	#TODO: E als interactionsoption anzeigen
 	if Input.is_action_pressed("interact"):
 		yarn_dialogue_runner.start_dialogue(body.dialogue_node)#objecte müssen dialogue_node als variabel haben
 	

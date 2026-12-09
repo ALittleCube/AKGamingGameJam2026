@@ -3,12 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://1v8a0bp15p58" path="res://scenes/yarn_dialogue_runner.tscn" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://c24jlken6jah4" path="res://scripts/player.gd" id="1_g2els"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ob8hc"]
 radius = 60.0
 height = 120.0
 
 [node name="Player" type="CharacterBody2D" unique_id=933215147]
 script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1721624925]
+shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1311138338]
 
