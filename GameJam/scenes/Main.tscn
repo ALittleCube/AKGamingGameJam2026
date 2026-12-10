@@ -2,14 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dhknhvp6ku8wk" path="res://scenes/player.tscn" id="1_elqb8"]
 [ext_resource type="TileSet" uid="uid://di1xx4hfi4h3a" path="res://art/tilesets/placeholder_tileset.tres" id="1_rvslj"]
-[ext_resource type="Script" uid="uid://cdnwn45mc41us" path="res://scripts/interactable.gd" id="3_0bbpv"]
-[ext_resource type="Texture2D" uid="uid://b0ayi8dsvs65s" path="res://art/characters/placeholder_engineer.png" id="4_rarhs"]
 [ext_resource type="PackedScene" uid="uid://poa4ahf0lh8v" path="res://scenes/moving_platform.tscn" id="5_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://b5gpa1038lyqs" path="res://scenes/door.tscn" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://dw40i5he1hcq2" path="res://scenes/interactable_object.tscn" id="6_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://b2kbtl1g6acje" path="res://scenes/pickup.tscn" id="7_nxtc6"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 20.0
 
 [node name="Node" type="Node" unique_id=472277592]
 
@@ -31,82 +27,6 @@ travel_offset = Vector2(-325, 125)
 
 [node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
 
-[node name="Researcher" type="Area2D" parent="." unique_id=156271214]
-position = Vector2(452, -144)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Researcher"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Researcher" unique_id=1544023893]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Researcher" unique_id=271827888]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="Researcher" unique_id=1534815991]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "Researcher"
-
-[node name="ResearchIntern" type="Area2D" parent="." unique_id=1159612920]
-position = Vector2(532, -387)
-script = ExtResource("3_0bbpv")
-dialogue_node = "ResearchIntern"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ResearchIntern" unique_id=199510228]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="ResearchIntern" unique_id=780790957]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="ResearchIntern" unique_id=1388412917]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "ResearchIntern"
-
-[node name="Engineer" type="Area2D" parent="." unique_id=1949020681]
-position = Vector2(-208, -283)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Engineer"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Engineer" unique_id=27380900]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Engineer" unique_id=1393156480]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="Engineer" unique_id=1454410588]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "Engineer"
-
-[node name="PuzzleMachine1" type="Area2D" parent="." unique_id=1704087331]
-position = Vector2(-416, -566)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Object0"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleMachine1" unique_id=1085246242]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="PuzzleMachine1" unique_id=1677956796]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="PuzzleMachine1" unique_id=92059475]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "PuzzleMachine1"
-
 [node name="Doors" type="Node" parent="." unique_id=1061298890]
 
 [node name="Door" parent="Doors" unique_id=17363339 instance=ExtResource("6_c01mt")]
@@ -118,15 +38,19 @@ dialogue_node = "Door0"
 
 [node name="Door2" parent="Doors" unique_id=452387552 instance=ExtResource("6_c01mt")]
 position = Vector2(338, -267)
+door_id = "door_02"
+dialogue_node = "Door1"
 
-[node name="CollisionShape2D" parent="Doors/Door2/Blocker" parent_id_path=PackedInt32Array(452387552, 1378877209) index="0" unique_id=1116725742]
-disabled = true
+[node name="InteractionArea" parent="Doors/Door2" index="0" unique_id=804924301]
+dialogue_node = "Door1"
 
 [node name="Door3" parent="Doors" unique_id=1301960300 instance=ExtResource("6_c01mt")]
 position = Vector2(20, -393)
+door_id = "door_03"
+dialogue_node = "Door2"
 
-[node name="CollisionShape2D" parent="Doors/Door3/Blocker" parent_id_path=PackedInt32Array(1301960300, 1378877209) index="0" unique_id=1116725742]
-disabled = true
+[node name="InteractionArea" parent="Doors/Door3" index="0" unique_id=804924301]
+dialogue_node = "Door2"
 
 [node name="Door4" parent="Doors" unique_id=1500966496 instance=ExtResource("6_c01mt")]
 position = Vector2(148, -539)
@@ -188,6 +112,34 @@ position = Vector2(681, -355)
 object_id = "screw_02"
 dialogue_node = "PickupScrew1"
 
+[node name="NPCs" type="Node" parent="." unique_id=23469532]
+
+[node name="Researcher" parent="NPCs" unique_id=1226488315 instance=ExtResource("6_nxtc6")]
+position = Vector2(496, -164)
+
+[node name="ResearchIntern" parent="NPCs" unique_id=1702719188 instance=ExtResource("6_nxtc6")]
+position = Vector2(504, -424)
+dialogue_node = "ResearchIntern"
+
+[node name="Label" parent="NPCs/ResearchIntern" index="2" unique_id=1113051845]
+text = "ResearchIntern"
+
+[node name="Engineer" parent="NPCs" unique_id=634264508 instance=ExtResource("6_nxtc6")]
+position = Vector2(-143, -290)
+dialogue_node = "Engineer"
+
+[node name="Label" parent="NPCs/Engineer" index="2" unique_id=1113051845]
+text = "Engineer"
+
+[node name="Machines" type="Node" parent="." unique_id=636277618]
+
+[node name="Machine1" parent="Machines" unique_id=764082196 instance=ExtResource("6_nxtc6")]
+position = Vector2(-477, -523)
+dialogue_node = "Object0"
+
+[node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
+text = "Machine1"
+
 [editable path="MovingPlatform"]
 [editable path="Player"]
 [editable path="Doors/Door"]
@@ -198,3 +150,7 @@ dialogue_node = "PickupScrew1"
 [editable path="Doors/Door6"]
 [editable path="Doors/Door7"]
 [editable path="Doors/Door8"]
+[editable path="NPCs/Researcher"]
+[editable path="NPCs/ResearchIntern"]
+[editable path="NPCs/Engineer"]
+[editable path="Machines/Machine1"]

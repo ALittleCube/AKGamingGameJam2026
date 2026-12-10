@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dw40i5he1hcq2"]
+
+[ext_resource type="Script" uid="uid://cdnwn45mc41us" path="res://scripts/interactable.gd" id="1_1cvqn"]
+[ext_resource type="Texture2D" uid="uid://b0ayi8dsvs65s" path="res://art/characters/placeholder_engineer.png" id="2_1t2qe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 20.0
+
+[node name="InteractableObject" type="Area2D" unique_id=1226488315]
+script = ExtResource("1_1cvqn")
+dialogue_node = "Researcher"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=979788368]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1977551756]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_1t2qe")
+
+[node name="Label" type="Label" parent="." unique_id=1113051845]
+offset_left = -36.0
+offset_top = -45.0
+offset_right = 37.0
+offset_bottom = -22.0
+text = "Researcher"

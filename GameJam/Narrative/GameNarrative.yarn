@@ -105,6 +105,18 @@ A door. You try to open it.
 <<endif>>
 
 ===
+title: Door1
+---
+An open door. Nice.
+<<open_door Player "door_02">>
+
+===
+title: Door2
+---
+An open door. Nice.
+<<open_door Player "door_03">>
+
+===
 
 title: PickupScrew0
 ---
