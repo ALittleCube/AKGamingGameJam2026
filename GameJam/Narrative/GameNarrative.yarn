@@ -80,4 +80,6 @@ Engineer: To open the door to the back path, you need to get the clogs from the 
 title: Object0
 ---
 An object. You pick it up.
+<<open_door Player "door_01">>
+<<activate_platform Player "platform_01">>
 ===

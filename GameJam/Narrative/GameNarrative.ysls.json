@@ -25,6 +25,70 @@
         }
       ],
       "yarnName": "wait"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "_yarn_command_open_door",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 53,
+          "line": 224
+        },
+        "start": {
+          "character": 0,
+          "line": 217
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "The name of the Player node to call this on.",
+          "isParamsArray": false,
+          "name": "target",
+          "subtype": "Player",
+          "type": "instance"
+        },
+        {
+          "isParamsArray": false,
+          "name": "door_id",
+          "type": "string"
+        }
+      ],
+      "yarnName": "open_door"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "_yarn_command_activate_platform",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 63,
+          "line": 235
+        },
+        "start": {
+          "character": 0,
+          "line": 228
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "The name of the Player node to call this on.",
+          "isParamsArray": false,
+          "name": "target",
+          "subtype": "Player",
+          "type": "instance"
+        },
+        {
+          "isParamsArray": false,
+          "name": "platform_id",
+          "type": "string"
+        }
+      ],
+      "yarnName": "activate_platform"
     }
   ],
   "functions": [
