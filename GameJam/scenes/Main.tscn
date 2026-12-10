@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b0ayi8dsvs65s" path="res://art/characters/placeholder_engineer.png" id="4_rarhs"]
 [ext_resource type="PackedScene" uid="uid://poa4ahf0lh8v" path="res://scenes/moving_platform.tscn" id="5_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://b5gpa1038lyqs" path="res://scenes/door.tscn" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://b2kbtl1g6acje" path="res://scenes/pickup.tscn" id="7_nxtc6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 20.0
@@ -110,10 +111,10 @@ text = "PuzzleMachine1"
 
 [node name="Door" parent="Doors" unique_id=17363339 instance=ExtResource("6_c01mt")]
 position = Vector2(148, -198)
-dialogue_node = "Object0"
+dialogue_node = "Door0"
 
 [node name="InteractionArea" parent="Doors/Door" index="0" unique_id=804924301]
-dialogue_node = "Object0"
+dialogue_node = "Door0"
 
 [node name="Door2" parent="Doors" unique_id=452387552 instance=ExtResource("6_c01mt")]
 position = Vector2(338, -267)
@@ -175,6 +176,17 @@ visible = false
 
 [node name="Sprite2D2" parent="Doors/Door8" index="3" unique_id=912231544]
 visible = true
+
+[node name="Items" type="Node" parent="." unique_id=1296900656]
+
+[node name="Screw1" parent="Items" unique_id=1736956799 instance=ExtResource("7_nxtc6")]
+position = Vector2(630, -219)
+dialogue_node = "PickupScrew0"
+
+[node name="Screw2" parent="Items" unique_id=1316081900 instance=ExtResource("7_nxtc6")]
+position = Vector2(681, -355)
+object_id = "screw_02"
+dialogue_node = "PickupScrew1"
 
 [editable path="MovingPlatform"]
 [editable path="Player"]
