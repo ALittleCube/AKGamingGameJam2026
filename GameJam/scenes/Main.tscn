@@ -91,9 +91,17 @@ visible = true
 
 [node name="Door8" parent="Doors" unique_id=121014885 instance=ExtResource("6_c01mt")]
 position = Vector2(113, -97)
+door_id = "door_08"
+dialogue_node = "Door7"
+
+[node name="InteractionArea" parent="Doors/Door8" index="0" unique_id=804924301]
+dialogue_node = "Door7"
 
 [node name="CollisionShape2D" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="0" unique_id=1116725742]
 disabled = true
+
+[node name="CollisionShape2D2" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="1" unique_id=907814516]
+disabled = false
 
 [node name="Sprite2D" parent="Doors/Door8" index="2" unique_id=1060452523]
 visible = false
