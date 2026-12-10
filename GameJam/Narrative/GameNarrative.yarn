@@ -117,6 +117,12 @@ An open door. Nice.
 <<open_door Player "door_03">>
 
 ===
+title: Door7
+---
+An open door. Lets go inside.
+<<open_door Player "door_08">>
+
+===
 
 title: PickupScrew0
 ---

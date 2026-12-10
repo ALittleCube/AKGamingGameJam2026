@@ -8,8 +8,10 @@ extends Node2D
 
 @onready var blocker: StaticBody2D = $Blocker
 @onready var blocker_shape: CollisionShape2D = $Blocker/CollisionShape2D
+@onready var blocker_shape2: CollisionShape2D = $Blocker/CollisionShape2D2
 @onready var interaction_area: Area2D = $InteractionArea
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite2: Sprite2D = $Sprite2D2
 
 
 var is_open: bool = false
@@ -32,6 +34,7 @@ func open_door() -> void:
 
 	# Physische Blockade entfernen
 	blocker_shape.set_deferred("disabled", true)
+	blocker_shape2.set_deferred("disabled", true)
 
 	# Interaktion deaktivieren
 	interaction_area.set_deferred("monitoring", false)
@@ -39,6 +42,7 @@ func open_door() -> void:
 
 	# Türgrafik ausblenden
 	sprite.visible = false
+	sprite2.visible = false
 
 
 ########
