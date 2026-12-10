@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b5gpa1038lyqs"]
+
+[ext_resource type="Texture2D" uid="uid://dm7r4yx5pq2sq" path="res://art/objects/door1.png" id="1_hpvv5"]
+[ext_resource type="Script" uid="uid://bvauwss2jmrqr" path="res://scripts/door.gd" id="1_la1wf"]
+[ext_resource type="Script" uid="uid://cdnwn45mc41us" path="res://scripts/interactable.gd" id="1_uvdjg"]
+[ext_resource type="Texture2D" uid="uid://cflbmtn3ynnfw" path="res://art/objects/door2.png" id="3_83dcw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 40.0
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
+points = PackedVector2Array(-27.5, 36, 37.5, 13, 35.5, -32, -39.5, -17, -38.5, 31)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_la1wf"]
+points = PackedVector2Array(34, 43, 47, 38, 45, -18, -32, -26, -30, 19)
+
+[node name="Door" type="Node2D" unique_id=17363339]
+script = ExtResource("1_la1wf")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=804924301]
+script = ExtResource("1_uvdjg")
+dialogue_node = "door_01"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1565794783]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Blocker" type="StaticBody2D" parent="." unique_id=1378877209]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker" unique_id=1116725742]
+position = Vector2(6.5, -4)
+shape = SubResource("ConvexPolygonShape2D_yf5fn")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Blocker" unique_id=907814516]
+position = Vector2(-15, -13)
+shape = SubResource("ConvexPolygonShape2D_la1wf")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1060452523]
+position = Vector2(171, -94)
+texture = ExtResource("1_hpvv5")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=912231544]
+visible = false
+position = Vector2(80, -96)
+texture = ExtResource("3_83dcw")

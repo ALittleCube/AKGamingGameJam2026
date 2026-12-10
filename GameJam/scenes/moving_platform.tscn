@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://poa4ahf0lh8v"]
+
+[ext_resource type="Script" uid="uid://ds2wmo8m8qiog" path="res://scripts/movingPlatform.gd" id="1_1tdcd"]
+[ext_resource type="Texture2D" uid="uid://cmqqirdc2iky0" path="res://art/objects/movingPlatform.png" id="1_ms375"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_g4v7s"]
+points = PackedVector2Array(62, 10, 62, -2, 0, -29, -64, -2, -63, 10, -1, 32)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yf5fn"]
+points = PackedVector2Array(-1, 19, 56, -1, -1, -26, -58, -1)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=474127503]
+collision_layer = 0
+script = ExtResource("1_1tdcd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=890323093]
+position = Vector2(62, 225)
+texture = ExtResource("1_ms375")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624992392]
+shape = SubResource("ConvexPolygonShape2D_g4v7s")
+
+[node name="PassengerArea" type="Area2D" parent="." unique_id=1893163024]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PassengerArea" unique_id=1566568696]
+shape = SubResource("ConvexPolygonShape2D_yf5fn")
