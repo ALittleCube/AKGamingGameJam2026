@@ -83,3 +83,45 @@ An object. You pick it up.
 <<open_door Player "door_01">>
 <<activate_platform Player "platform_01">>
 ===
+
+//////////////////////////////
+//TEST
+//////////////////////////////
+
+title: Door0
+---
+A door. You try to open it.
+<<if get_item_count("screw") >= 2>>
+	You have both missing screws. You repair the door. And you hear that semething is moving now.
+	<<open_door Player "door_01">>
+	<<activate_platform Player "platform_01">>
+
+<<elseif has_item("screw")>>
+	At least you have one of the missing screws.
+
+<<else>>
+	You need to find the missig screws.
+
+<<endif>>
+
+===
+
+title: PickupScrew0
+---
+You found a screw.
+
+<<pickup_item Player "screw" "screw_01">>
+
+===
+
+title: PickupScrew1
+---
+You found another screw.
+
+<<pickup_item Player "screw" "screw_02">>
+
+===
+
+//////////////////////////////
+//END TEST
+//////////////////////////////

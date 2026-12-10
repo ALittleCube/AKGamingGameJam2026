@@ -35,11 +35,11 @@
       "location": {
         "end": {
           "character": 53,
-          "line": 223
+          "line": 326
         },
         "start": {
           "character": 0,
-          "line": 216
+          "line": 319
         }
       },
       "parameters": [
@@ -67,11 +67,11 @@
       "location": {
         "end": {
           "character": 63,
-          "line": 234
+          "line": 337
         },
         "start": {
           "character": 0,
-          "line": 227
+          "line": 330
         }
       },
       "parameters": [
@@ -89,9 +89,140 @@
         }
       ],
       "yarnName": "activate_platform"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "_yarn_command_pickup_item",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 52,
+          "line": 355
+        },
+        "start": {
+          "character": 0,
+          "line": 341
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "The name of the Player node to call this on.",
+          "isParamsArray": false,
+          "name": "target",
+          "subtype": "Player",
+          "type": "instance"
+        },
+        {
+          "isParamsArray": false,
+          "name": "item_id",
+          "type": "string"
+        },
+        {
+          "isParamsArray": false,
+          "name": "object_id",
+          "type": "string"
+        }
+      ],
+      "yarnName": "pickup_item"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "_yarn_command_remove_item",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 3,
+          "line": 363
+        },
+        "start": {
+          "character": 0,
+          "line": 359
+        }
+      },
+      "parameters": [
+        {
+          "documentation": "The name of the Player node to call this on.",
+          "isParamsArray": false,
+          "name": "target",
+          "subtype": "Player",
+          "type": "instance"
+        },
+        {
+          "isParamsArray": false,
+          "name": "item_id",
+          "type": "string"
+        },
+        {
+          "defaultValue": "1",
+          "isParamsArray": false,
+          "name": "amount",
+          "type": "number"
+        }
+      ],
+      "yarnName": "remove_item"
     }
   ],
   "functions": [
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "has_item",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 35,
+          "line": 254
+        },
+        "start": {
+          "character": 0,
+          "line": 253
+        }
+      },
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "item_id",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "bool"
+      },
+      "yarnName": "has_item"
+    },
+    {
+      "async": false,
+      "containsErrors": false,
+      "definitionName": "get_item_count",
+      "fileName": "player.gd",
+      "language": "gdscript",
+      "location": {
+        "end": {
+          "character": 11,
+          "line": 249
+        },
+        "start": {
+          "character": 0,
+          "line": 231
+        }
+      },
+      "parameters": [
+        {
+          "isParamsArray": false,
+          "name": "item_id",
+          "type": "string"
+        }
+      ],
+      "return": {
+        "type": "number"
+      },
+      "yarnName": "get_item_count"
+    },
     {
       "async": false,
       "definitionName": "abs",
