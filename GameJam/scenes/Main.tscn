@@ -26,6 +26,7 @@ tile_set = ExtResource("1_rvslj")
 
 [node name="MovingPlatform" parent="." unique_id=474127503 instance=ExtResource("5_vcsgt")]
 position = Vector2(-457, -420)
+travel_offset = Vector2(-325, 125)
 
 [node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
 

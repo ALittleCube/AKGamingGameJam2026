@@ -42,16 +42,15 @@ func _physics_process(delta: float) -> void:
 	# ======================================
 	# 1. MIT DER PLATTFORM MITBEWEGEN
 	# ======================================
-	if is_on_moving_platform and is_instance_valid(moving_platform):
-
-		var platform_motion: Vector2 = moving_platform.call(
-			"get_frame_motion"
-		)
-
-		# Player um exakt dieselbe Strecke bewegen
-		# wie die Plattform in diesem Frame.
-		if platform_motion.length_squared() > 0.0:
-			move_and_collide(platform_motion)
+	#if is_on_moving_platform and is_instance_valid(moving_platform):
+		#var platform_motion: Vector2 = moving_platform.call(
+			#"get_frame_motion"
+		#)
+#
+		## Player um exakt dieselbe Strecke bewegen
+		## wie die Plattform in diesem Frame.
+		#if platform_motion.length_squared() > 0.0:
+			#move_and_collide(platform_motion)
 
 
 	# ======================================
