@@ -5,7 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://poa4ahf0lh8v" path="res://scenes/moving_platform.tscn" id="5_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://b5gpa1038lyqs" path="res://scenes/door.tscn" id="6_c01mt"]
 [ext_resource type="PackedScene" uid="uid://dw40i5he1hcq2" path="res://scenes/interactable_object.tscn" id="6_nxtc6"]
+[ext_resource type="Script" uid="uid://cmxx61ljwxaa" path="res://scripts/room_visibility.gd" id="7_lhr70"]
 [ext_resource type="PackedScene" uid="uid://b2kbtl1g6acje" path="res://scenes/pickup.tscn" id="7_nxtc6"]
+[ext_resource type="Shader" uid="uid://ctk2rt4lhf3m8" path="res://scripts/RoomVisibility.gdshader" id="7_q8u5g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nxtc6"]
+shader = ExtResource("7_q8u5g")
+shader_parameter/room_points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_starts = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_counts = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_count = 0
 
 [node name="Node" type="Node" unique_id=472277592]
 
@@ -24,8 +33,6 @@ tile_set = ExtResource("1_rvslj")
 [node name="MovingPlatform" parent="." unique_id=474127503 instance=ExtResource("5_vcsgt")]
 position = Vector2(-457, -420)
 travel_offset = Vector2(-325, 125)
-
-[node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
 
 [node name="Doors" type="Node" parent="." unique_id=1061298890]
 
@@ -148,8 +155,69 @@ dialogue_node = "Object0"
 [node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
 text = "Machine1"
 
+[node name="RoomVisibility" type="Node2D" parent="." unique_id=1466681256]
+script = ExtResource("7_lhr70")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="RoomVisibility" unique_id=1070139540]
+
+[node name="Darkness" type="ColorRect" parent="RoomVisibility/CanvasLayer" unique_id=1665918653]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_nxtc6")
+offset_left = -1276.0
+offset_top = -1043.0
+offset_right = 1240.0
+offset_bottom = 706.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Rooms" type="Node2D" parent="RoomVisibility" unique_id=1562543395]
+position = Vector2(-1276, -1043)
+
+[node name="Room01" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1662602523]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1083, 988, 1084, 1002, 1340, 1097, 1543, 1023, 1543, 963, 1269, 875, 1265, 919)
+
+[node name="Room02" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=2142880092]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1261, 869, 1267, 929, 1540, 1028, 2256, 761, 2254, 706, 1987, 605)
+
+[node name="Room03" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1866139374]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1146, 831, 1345, 908, 1543, 828, 1538, 784, 1345, 714, 1144, 786)
+
+[node name="Room04" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=488624060]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1199, 705, 1534, 830, 1727, 758, 1724, 693, 1402, 583, 1200, 644)
+
+[node name="Room05" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=425821532]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1523, 680, 1734, 755, 1983, 658, 1985, 610, 1791, 544, 1523, 637)
+
+[node name="Room06" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=2065489518]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1265, 581, 1527, 683, 1789, 586, 1790, 540, 1516, 436, 1266, 528)
+
+[node name="Room07" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=886073883]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(827, 757, 1083, 854, 1341, 757, 1342, 693, 1106, 613, 820, 710)
+
+[node name="Room08" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=537973401]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(432, 664, 696, 808, 1536, 489, 1536, 445, 1194, 310, 425, 612)
+
+[node name="Room09" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1803216679]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(113, 826, 697, 1052, 969, 949, 970, 905, 697, 809, 831, 756, 602, 558, 305, 666, 305, 704, 325, 712, 116, 783)
+
+[node name="Room10" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1862615119]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(561, 266, 1023, 439, 1215, 366, 1214, 317, 763, 150, 563, 221)
+
+[node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
+z_index = 101
+
 [editable path="MovingPlatform"]
-[editable path="Player"]
 [editable path="Doors/Door"]
 [editable path="Doors/Door2"]
 [editable path="Doors/Door3"]
@@ -164,3 +232,4 @@ text = "Machine1"
 [editable path="NPCs/ResearchIntern"]
 [editable path="NPCs/Engineer"]
 [editable path="Machines/Machine1"]
+[editable path="Player"]

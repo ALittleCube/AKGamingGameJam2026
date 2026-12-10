@@ -27,6 +27,7 @@ shape = SubResource("CapsuleShape2D_ob8hc")
 [node name="YarnDialogueRunner" parent="." unique_id=325844504 instance=ExtResource("1_3vyb7")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=945992639]
+z_index = 101
 zoom = Vector2(1.5, 1.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=699418713]
