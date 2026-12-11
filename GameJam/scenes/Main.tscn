@@ -18,143 +18,6 @@ shader_parameter/room_count = 0
 
 [node name="Node" type="Node" unique_id=472277592]
 
-[node name="Floor" type="TileMapLayer" parent="." unique_id=146909066]
-tile_map_data = PackedByteArray("AAD//wAAAAADAAAAAAD/////AAADAAAAAAD+/wAAAAADAAAAAAD9/wAAAAADAAAAAAD///7/AAADAAAAAAD///3/AAAAAAAAAAD///z/AAADAAAAAAD///v/AAACAAAAAAD///r/AAAAAAAAAAD///b/AAADAAAAAAD9////AAADAAAAAAD9//7/AAADAAAAAAD9//3/AAAAAAAAAAD+////AAADAAAAAAD+//7/AAADAAAAAAD+//3/AAADAAAAAAD+//z/AAACAAAAAAD9//z/AAADAAAAAAD9//v/AAAAAAAAAAD9//r/AAAAAAAAAAD9//n/AAADAAAAAAD9//j/AAABAAAAAAD+//n/AAABAAAAAAD+//r/AAADAAAAAAD+//v/AAACAAAAAAD+//j/AAABAAAAAAD+//f/AAABAAAAAAD+//b/AAADAAAAAAD9//b/AAADAAAAAAD9//f/AAAAAAAAAAD9//X/AAAAAAAAAAD+//X/AAACAAAAAAD///X/AAACAAAAAAD///T/AAAAAAAAAAD+//T/AAACAAAAAAD9//T/AAADAAAAAAD9//P/AAAAAAAAAAD+//P/AAADAAAAAAD///P/AAAAAAAAAAD8//z/AAAAAAAAAAD8//v/AAADAAAAAAD8//n/AAAAAAAAAAD8//r/AAADAAAAAAD8//j/AAABAAAAAAD8//f/AAADAAAAAAD8//b/AAAAAAAAAAD8//X/AAADAAAAAAD8//T/AAAAAAAAAAD8//P/AAAAAAAAAAAAAPP/AAAAAAAAAAAAAPT/AAADAAAAAAAAAPX/AAAAAAAAAAAAAPb/AAAAAAAAAAAAAPf/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAAAAPr/AAADAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAADAAAAAAAAAP3/AAAAAAAAAAD///n/AAADAAAAAAD///j/AAABAAAAAAD///f/AAADAAAAAAD6//z/AAAAAAAAAAD6//v/AAADAAAAAAD6//r/AAAAAAAAAAD7//r/AAACAAAAAAD7//v/AAACAAAAAAD7//z/AAACAAAAAAD7//n/AAADAAAAAAD6//n/AAAAAAAAAAD6//j/AAABAAAAAAD6//f/AAADAAAAAAD6//b/AAAAAAAAAAD6//X/AAADAAAAAAD6//T/AAAAAAAAAAD7//j/AAABAAAAAAD7//f/AAAAAAAAAAD7//b/AAADAAAAAAD7//P/AAADAAAAAAD6//P/AAAAAAAAAAAAAP7/AAADAAAAAAAAAP//AAADAAAAAAAAAAAAAAADAAAAAAD7//X/AAACAAAAAAD7//T/AAACAAAAAADz//f/AAADAAIAAADy//f/AAAAAAEAAADz//b/AAABAAEAAADz//j/AAACAAEAAAD0//f/AAADAAEAAAD0//j/AAACAAYAAAD0//b/AAABAAYAAADy//j/AAADAAYAAADy//b/AAAAAAYAAADx//r/AAADAAAAAADy//r/AAAAAAAAAADz//r/AAADAAAAAAD0//r/AAADAAAAAAD1//r/AAAAAAAAAAD2//r/AAADAAAAAAD2//v/AAAAAAAAAAD2//z/AAADAAAAAAD2//3/AAAAAAAAAAD3//3/AAAAAAAAAAD4//3/AAADAAAAAAD5//3/AAAAAAAAAAD5//z/AAADAAAAAAD5//v/AAADAAAAAAD5//r/AAAAAAAAAAD4//r/AAADAAAAAAD3//r/AAAAAAAAAAD3//v/AAADAAAAAAD3//z/AAADAAAAAAD4//z/AAAAAAAAAAD4//v/AAAAAAAAAAD1//n/AAAAAAAAAAD1//j/AAADAAAAAAD1//f/AAADAAAAAAD1//b/AAAAAAAAAAD2//b/AAAAAAAAAAD2//f/AAADAAAAAAD2//j/AAAAAAAAAAD2//n/AAAAAAAAAAD3//n/AAADAAAAAAD3//j/AAAAAAAAAAD3//f/AAADAAAAAAD3//b/AAADAAAAAAD3//X/AAACAAAAAAD4//X/AAACAAAAAAD4//b/AAAAAAAAAAD4//f/AAAAAAAAAAD4//j/AAABAAAAAAD4//n/AAAAAAAAAAD5//n/AAADAAAAAAD5//j/AAABAAAAAAD5//f/AAADAAAAAAD5//b/AAADAAAAAAD5//X/AAAAAAAAAAD5//T/AAADAAAAAAD5//P/AAADAAAAAAD4//P/AAAAAAAAAAD3//P/AAAAAAAAAAD2//P/AAADAAAAAAD1//P/AAAAAAAAAAD1//T/AAAAAAAAAAD2//T/AAAAAAAAAAD2//X/AAADAAAAAAD3//T/AAACAAAAAAD4//T/AAACAAAAAAD1//X/AAADAAAAAAD0//X/AAAAAAAAAADz//X/AAADAAAAAADy//X/AAAAAAAAAADx//X/AAADAAAAAADx//T/AAAAAAAAAADx//P/AAADAAAAAADy//P/AAAAAAAAAADz//P/AAAAAAAAAAD0//P/AAADAAAAAAD0//T/AAADAAAAAADz//T/AAADAAAAAADy//T/AAAAAAAAAADx//b/AAAAAAAAAADx//f/AAADAAAAAADx//j/AAAAAAAAAADx//n/AAAAAAAAAADy//n/AAADAAAAAADz//n/AAADAAAAAAD0//n/AAADAAAAAADy/wEAAAADAAAAAADy/wIAAAAAAAAAAADy/wMAAAADAAAAAADz/wMAAAACAAAAAADz/wQAAAAAAAAAAADy/wQAAAAAAAAAAAD0/wMAAAACAAAAAAD1/wMAAAADAAAAAAD2/wMAAAABAAAAAAD3/wMAAAADAAAAAAD3/wQAAAAAAAAAAAD2/wQAAAADAAAAAAD1/wQAAAAAAAAAAAD0/wQAAAADAAAAAAD4/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wMAAAACAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAADAAAAAAD6/wIAAAAAAAAAAAD6/wEAAAADAAAAAAD5/wEAAAAAAAAAAAD4/wEAAAAAAAAAAAD3/wEAAAADAAAAAAD2/wEAAAAAAAAAAAD2/wIAAAABAAAAAAD3/wIAAAADAAAAAAD4/wIAAAACAAAAAAD5/wIAAAACAAAAAAD4/wMAAAACAAAAAAD1/wEAAAADAAAAAAD0/wEAAAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAACAAAAAAD0/wIAAAACAAAAAAD1/wIAAAAAAAAAAADw//P/AAAAAAAAAADv//P/AAAAAAAAAADu//P/AAAAAAAAAADu//T/AAACAAAAAADu//X/AAAAAAAAAADv//X/AAAAAAAAAADw//X/AAAAAAAAAADw//T/AAACAAAAAADv//T/AAACAAAAAADt//P/AAADAAAAAADs//P/AAADAAAAAADr//P/AAADAAAAAADq//P/AAADAAAAAADq//T/AAADAAAAAADr//T/AAACAAAAAADs//T/AAACAAAAAADs//X/AAADAAAAAADt//X/AAADAAAAAADr//X/AAADAAAAAADq//X/AAADAAAAAADt//T/AAACAAAAAAA=")
-tile_set = ExtResource("1_rvslj")
-
-[node name="Abyss" type="TileMapLayer" parent="Floor" unique_id=1963216519]
-tile_map_data = PackedByteArray("AAD1/wAAAAACAAYAAADx//v/AAAAAAYAAADx/wAAAAADAAYAAAD1//v/AAABAAYAAADy/wAAAAACAAEAAADz/wAAAAACAAEAAAD0/wAAAAACAAEAAAD1//z/AAADAAEAAAD1//3/AAADAAEAAAD1//7/AAADAAEAAAD1////AAADAAEAAADy//v/AAABAAEAAADz//v/AAABAAEAAAD0//v/AAABAAEAAADx//z/AAAAAAEAAADx//3/AAAAAAEAAADx//7/AAAAAAEAAADx////AAAAAAEAAADy////AAADAAIAAADz////AAADAAIAAAD0////AAADAAIAAAD0//7/AAADAAIAAAD0//3/AAADAAIAAAD0//z/AAADAAIAAADz//z/AAADAAIAAADy//z/AAADAAIAAADy//3/AAADAAIAAADy//7/AAADAAIAAADz//7/AAADAAIAAADz//3/AAADAAIAAAA=")
-tile_set = ExtResource("1_rvslj")
-
-[node name="Walls" type="TileMapLayer" parent="." unique_id=1093284763]
-tile_map_data = PackedByteArray("AAAAAP3/AAAAAAQAAAD///3/AAABAAMAAAD9//3/AAACAAMAAAD8//P/AAABAAIAAAD8//r/AAABAAIAAAD8//n/AAACAAQAAAD8//T/AAACAAIAAAD8//f/AAABAAIAAAD8//b/AAACAAQAAAD8//3/AAAAAAIAAAD8//z/AAACAAQAAAAAAPz/AAACAAIAAAAAAPv/AAACAAIAAAAAAPr/AAABAAIAAAAAAPn/AAACAAIAAAAAAPj/AAABAAIAAAAAAPf/AAACAAIAAAAAAPb/AAACAAIAAAAAAPT/AAACAAIAAAAAAPX/AAABAAIAAAAAAPP/AAACAAIAAAAAAPL/AAAAAAMAAAD///L/AAACAAMAAAD+//L/AAACAAMAAAD9//L/AAABAAMAAAD7//z/AAABAAMAAAD5//z/AAACAAIAAAD6//z/AAACAAMAAAD7//n/AAACAAMAAAD6//n/AAABAAMAAAD5//r/AAACAAIAAAD5//v/AAABAAIAAAD8//L/AAABAAMAAAD7//L/AAACAAMAAAD6//L/AAACAAMAAAD5//P/AAABAAIAAAD5//T/AAACAAIAAAD5//b/AAAAAAQAAAD6//b/AAACAAMAAAD5//X/AAACAAIAAAD8//X/AAACAAIAAAD5//3/AAAAAAQAAAD5//n/AAAAAAMAAAD4//n/AAACAAMAAAD3//n/AAABAAQAAAD4//b/AAACAAMAAAD3//f/AAACAAIAAAD1//r/AAACAAIAAAD1//v/AAABAAIAAAD1//3/AAABAAIAAAD1//z/AAACAAIAAAD2//3/AAACAAMAAAD3//3/AAACAAMAAAD4//3/AAACAAMAAAD2//L/AAACAAMAAAD3//L/AAABAAMAAAD4//L/AAACAAMAAAD5//L/AAACAAMAAAD1//P/AAABAAIAAAD1//b/AAAAAAIAAAD2//b/AAACAAMAAAD3//b/AAACAAMAAAD1//X/AAACAAIAAAD1//7/AAACAAIAAAD1////AAACAAIAAAD1/wAAAAACAAIAAAD2/wAAAAABAAMAAAD3/wAAAAACAAMAAAD4/wAAAAABAAMAAAD5/wAAAAACAAMAAAD6/wAAAAAAAAMAAAD6/wEAAAACAAIAAAD6/wIAAAACAAIAAAD6/wMAAAACAAIAAAD6/wQAAAAAAAQAAAD5/wQAAAACAAMAAAD4/wQAAAABAAMAAAD3/wQAAAACAAMAAAD2/wQAAAACAAMAAAD1/wQAAAACAAMAAAD0/wQAAAABAAMAAAD1//L/AAACAAMAAAD0//L/AAACAAMAAADz//L/AAACAAMAAADy//L/AAABAAMAAADx//L/AAACAAMAAADw//P/AAABAAIAAADw//X/AAACAAQAAADw//b/AAACAAIAAADw//f/AAABAAIAAADw//j/AAACAAIAAADw//n/AAABAAIAAADw//r/AAACAAIAAADw//v/AAABAAIAAADw//z/AAABAAIAAADw//3/AAACAAIAAADw//7/AAABAAIAAADw////AAACAAIAAADw/wAAAAAAAAIAAADx/wAAAAACAAMAAADx/wEAAAACAAIAAADx/wIAAAABAAIAAADx/wMAAAACAAIAAADx/wQAAAAAAAIAAADy/wQAAAACAAMAAADz/wQAAAACAAMAAADw//L/AAABAAMAAADs//L/AAABAAMAAADu//X/AAABAAMAAADr//X/AAABAAMAAADt//L/AAACAAMAAADu//L/AAACAAMAAADv//L/AAACAAMAAADv//X/AAACAAMAAADt//X/AAACAAMAAADs//X/AAACAAMAAADr//L/AAACAAMAAADq//L/AAACAAMAAADq//X/AAACAAMAAADp//X/AAAAAAIAAADp//P/AAABAAIAAAABAP7/AAADAAMAAAABAP//AAADAAMAAAABAAAAAAADAAMAAAABAAEAAAADAAMAAAAAAAEAAAADAAMAAAD//wEAAAADAAMAAAD+/wEAAAADAAMAAAD9/wEAAAADAAMAAAD8/wEAAAADAAMAAAD8/wAAAAADAAMAAAD8////AAADAAMAAAD8//7/AAADAAMAAAABAP3/AAADAAMAAADp//T/AAADAAMAAADo//X/AAADAAMAAADo//T/AAADAAMAAADo//P/AAADAAMAAAA=")
-tile_set = ExtResource("1_rvslj")
-
-[node name="MovingPlatform" parent="." unique_id=474127503 instance=ExtResource("5_vcsgt")]
-position = Vector2(-457, -420)
-travel_offset = Vector2(-325, 125)
-
-[node name="Doors" type="Node" parent="." unique_id=1061298890]
-
-[node name="Door" parent="Doors" unique_id=17363339 instance=ExtResource("6_c01mt")]
-position = Vector2(148, -198)
-dialogue_node = "Door0"
-
-[node name="InteractionArea" parent="Doors/Door" index="0" unique_id=804924301]
-dialogue_node = "Door0"
-
-[node name="Door2" parent="Doors" unique_id=452387552 instance=ExtResource("6_c01mt")]
-position = Vector2(338, -267)
-door_id = "door_02"
-dialogue_node = "Door1"
-
-[node name="InteractionArea" parent="Doors/Door2" index="0" unique_id=804924301]
-dialogue_node = "Door1"
-
-[node name="Door3" parent="Doors" unique_id=1301960300 instance=ExtResource("6_c01mt")]
-position = Vector2(20, -393)
-door_id = "door_03"
-dialogue_node = "Door2"
-
-[node name="InteractionArea" parent="Doors/Door3" index="0" unique_id=804924301]
-dialogue_node = "Door2"
-
-[node name="Door4" parent="Doors" unique_id=1500966496 instance=ExtResource("6_c01mt")]
-position = Vector2(148, -539)
-
-[node name="Door5" parent="Doors" unique_id=1757523718 instance=ExtResource("6_c01mt")]
-position = Vector2(-172, -662)
-
-[node name="Door6" parent="Doors" unique_id=1888473860 instance=ExtResource("6_c01mt")]
-position = Vector2(366, -342)
-
-[node name="CollisionShape2D" parent="Doors/Door6/Blocker" parent_id_path=PackedInt32Array(1888473860, 1378877209) index="0" unique_id=1116725742]
-disabled = true
-
-[node name="CollisionShape2D2" parent="Doors/Door6/Blocker" parent_id_path=PackedInt32Array(1888473860, 1378877209) index="1" unique_id=907814516]
-disabled = false
-
-[node name="Sprite2D" parent="Doors/Door6" index="2" unique_id=1060452523]
-visible = false
-
-[node name="Sprite2D2" parent="Doors/Door6" index="3" unique_id=912231544]
-visible = true
-
-[node name="Door7" parent="Doors" unique_id=1581113802 instance=ExtResource("6_c01mt")]
-position = Vector2(-150, -387)
-
-[node name="CollisionShape2D" parent="Doors/Door7/Blocker" parent_id_path=PackedInt32Array(1581113802, 1378877209) index="0" unique_id=1116725742]
-disabled = true
-
-[node name="CollisionShape2D2" parent="Doors/Door7/Blocker" parent_id_path=PackedInt32Array(1581113802, 1378877209) index="1" unique_id=907814516]
-position = Vector2(-15, -5)
-disabled = false
-
-[node name="Sprite2D" parent="Doors/Door7" index="2" unique_id=1060452523]
-visible = false
-
-[node name="Sprite2D2" parent="Doors/Door7" index="3" unique_id=912231544]
-visible = true
-
-[node name="Door8" parent="Doors" unique_id=121014885 instance=ExtResource("6_c01mt")]
-position = Vector2(113, -97)
-door_id = "door_08"
-dialogue_node = "Door7"
-
-[node name="InteractionArea" parent="Doors/Door8" index="0" unique_id=804924301]
-dialogue_node = "Door7"
-
-[node name="CollisionShape2D" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="0" unique_id=1116725742]
-disabled = true
-
-[node name="CollisionShape2D2" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="1" unique_id=907814516]
-disabled = false
-
-[node name="Sprite2D" parent="Doors/Door8" index="2" unique_id=1060452523]
-visible = false
-
-[node name="Sprite2D2" parent="Doors/Door8" index="3" unique_id=912231544]
-visible = true
-
-[node name="Items" type="Node" parent="." unique_id=1296900656]
-
-[node name="Screw1" parent="Items" unique_id=1736956799 instance=ExtResource("7_nxtc6")]
-position = Vector2(630, -219)
-dialogue_node = "PickupScrew0"
-
-[node name="Screw2" parent="Items" unique_id=1316081900 instance=ExtResource("7_nxtc6")]
-position = Vector2(681, -355)
-object_id = "screw_02"
-dialogue_node = "PickupScrew1"
-
-[node name="NPCs" type="Node" parent="." unique_id=23469532]
-
-[node name="Researcher" parent="NPCs" unique_id=1226488315 instance=ExtResource("6_nxtc6")]
-position = Vector2(496, -164)
-
-[node name="ResearchIntern" parent="NPCs" unique_id=1702719188 instance=ExtResource("6_nxtc6")]
-position = Vector2(504, -424)
-dialogue_node = "ResearchIntern"
-
-[node name="Label" parent="NPCs/ResearchIntern" index="2" unique_id=1113051845]
-text = "ResearchIntern"
-
-[node name="Engineer" parent="NPCs" unique_id=634264508 instance=ExtResource("6_nxtc6")]
-position = Vector2(-143, -290)
-dialogue_node = "Engineer"
-
-[node name="Label" parent="NPCs/Engineer" index="2" unique_id=1113051845]
-text = "Engineer"
-
-[node name="Machines" type="Node" parent="." unique_id=636277618]
-
-[node name="Machine1" parent="Machines" unique_id=764082196 instance=ExtResource("6_nxtc6")]
-position = Vector2(-477, -523)
-dialogue_node = "Object0"
-
-[node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
-text = "Machine1"
-
 [node name="RoomVisibility" type="Node2D" parent="." unique_id=1466681256]
 script = ExtResource("7_lhr70")
 
@@ -214,6 +77,219 @@ polygon = PackedVector2Array(113, 826, 697, 1052, 969, 949, 970, 905, 697, 809, 
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(561, 266, 1023, 439, 1215, 366, 1214, 317, 763, 150, 563, 221)
 
+[node name="Floor" type="TileMapLayer" parent="." unique_id=146909066]
+tile_map_data = PackedByteArray("AAD//wAAAAADAAAAAAD/////AAADAAAAAAD+/wAAAAADAAAAAAD9/wAAAAADAAAAAAD///7/AAADAAAAAAD///3/AAAAAAAAAAD///z/AAADAAAAAAD///v/AAACAAAAAAD///r/AAAAAAAAAAD///b/AAADAAAAAAD9////AAADAAAAAAD9//7/AAADAAAAAAD9//3/AAAAAAAAAAD+////AAADAAAAAAD+//7/AAADAAAAAAD+//3/AAADAAAAAAD+//z/AAACAAAAAAD9//z/AAADAAAAAAD9//v/AAAAAAAAAAD9//r/AAAAAAAAAAD9//n/AAADAAAAAAD9//j/AAABAAAAAAD+//n/AAABAAAAAAD+//r/AAADAAAAAAD+//v/AAACAAAAAAD+//j/AAABAAAAAAD+//f/AAABAAAAAAD+//b/AAADAAAAAAD9//b/AAADAAAAAAD9//f/AAAAAAAAAAD9//X/AAAAAAAAAAD+//X/AAACAAAAAAD///X/AAACAAAAAAD///T/AAAAAAAAAAD+//T/AAACAAAAAAD9//T/AAADAAAAAAD9//P/AAAAAAAAAAD+//P/AAADAAAAAAD///P/AAAAAAAAAAD8//z/AAAAAAAAAAD8//v/AAADAAAAAAD8//n/AAAAAAAAAAD8//r/AAADAAAAAAD8//j/AAABAAAAAAD8//f/AAADAAAAAAD8//b/AAAAAAAAAAD8//X/AAADAAAAAAD8//T/AAAAAAAAAAD8//P/AAAAAAAAAAAAAPP/AAAAAAAAAAAAAPT/AAADAAAAAAAAAPX/AAAAAAAAAAAAAPb/AAAAAAAAAAAAAPf/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAAAAPr/AAADAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAADAAAAAAAAAP3/AAAAAAAAAAD///n/AAADAAAAAAD///j/AAABAAAAAAD///f/AAADAAAAAAD6//z/AAAAAAAAAAD6//v/AAADAAAAAAD6//r/AAAAAAAAAAD7//r/AAACAAAAAAD7//v/AAACAAAAAAD7//z/AAACAAAAAAD7//n/AAADAAAAAAD6//n/AAAAAAAAAAD6//j/AAABAAAAAAD6//f/AAADAAAAAAD6//b/AAAAAAAAAAD6//X/AAADAAAAAAD6//T/AAAAAAAAAAD7//j/AAABAAAAAAD7//f/AAAAAAAAAAD7//b/AAADAAAAAAD7//P/AAADAAAAAAD6//P/AAAAAAAAAAAAAP7/AAADAAAAAAAAAP//AAADAAAAAAAAAAAAAAADAAAAAAD7//X/AAACAAAAAAD7//T/AAACAAAAAADz//f/AAADAAIAAADy//f/AAAAAAEAAADz//b/AAABAAEAAADz//j/AAACAAEAAAD0//f/AAADAAEAAAD0//j/AAACAAYAAAD0//b/AAABAAYAAADy//j/AAADAAYAAADy//b/AAAAAAYAAADx//r/AAADAAAAAADy//r/AAAAAAAAAADz//r/AAADAAAAAAD0//r/AAADAAAAAAD1//r/AAAAAAAAAAD2//r/AAADAAAAAAD2//v/AAAAAAAAAAD2//z/AAADAAAAAAD2//3/AAAAAAAAAAD3//3/AAAAAAAAAAD4//3/AAADAAAAAAD5//3/AAAAAAAAAAD5//z/AAADAAAAAAD5//v/AAADAAAAAAD5//r/AAAAAAAAAAD4//r/AAADAAAAAAD3//r/AAAAAAAAAAD3//v/AAADAAAAAAD3//z/AAADAAAAAAD4//z/AAAAAAAAAAD4//v/AAAAAAAAAAD1//n/AAAAAAAAAAD1//j/AAADAAAAAAD1//f/AAADAAAAAAD1//b/AAAAAAAAAAD2//b/AAAAAAAAAAD2//f/AAADAAAAAAD2//j/AAAAAAAAAAD2//n/AAAAAAAAAAD3//n/AAADAAAAAAD3//j/AAAAAAAAAAD3//f/AAADAAAAAAD3//b/AAADAAAAAAD3//X/AAACAAAAAAD4//X/AAACAAAAAAD4//b/AAAAAAAAAAD4//f/AAAAAAAAAAD4//j/AAABAAAAAAD4//n/AAAAAAAAAAD5//n/AAADAAAAAAD5//j/AAABAAAAAAD5//f/AAADAAAAAAD5//b/AAADAAAAAAD5//X/AAAAAAAAAAD5//T/AAADAAAAAAD5//P/AAADAAAAAAD4//P/AAAAAAAAAAD3//P/AAAAAAAAAAD2//P/AAADAAAAAAD1//P/AAAAAAAAAAD1//T/AAAAAAAAAAD2//T/AAAAAAAAAAD2//X/AAADAAAAAAD3//T/AAACAAAAAAD4//T/AAACAAAAAAD1//X/AAADAAAAAAD0//X/AAAAAAAAAADz//X/AAADAAAAAADy//X/AAAAAAAAAADx//X/AAADAAAAAADx//T/AAAAAAAAAADx//P/AAADAAAAAADy//P/AAAAAAAAAADz//P/AAAAAAAAAAD0//P/AAADAAAAAAD0//T/AAADAAAAAADz//T/AAADAAAAAADy//T/AAAAAAAAAADx//b/AAAAAAAAAADx//f/AAADAAAAAADx//j/AAAAAAAAAADx//n/AAAAAAAAAADy//n/AAADAAAAAADz//n/AAADAAAAAAD0//n/AAADAAAAAADy/wEAAAADAAAAAADy/wIAAAAAAAAAAADy/wMAAAADAAAAAADz/wMAAAACAAAAAADz/wQAAAAAAAAAAADy/wQAAAAAAAAAAAD0/wMAAAACAAAAAAD1/wMAAAADAAAAAAD2/wMAAAABAAAAAAD3/wMAAAADAAAAAAD3/wQAAAAAAAAAAAD2/wQAAAADAAAAAAD1/wQAAAAAAAAAAAD0/wQAAAADAAAAAAD4/wQAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wMAAAACAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAADAAAAAAD6/wIAAAAAAAAAAAD6/wEAAAADAAAAAAD5/wEAAAAAAAAAAAD4/wEAAAAAAAAAAAD3/wEAAAADAAAAAAD2/wEAAAAAAAAAAAD2/wIAAAABAAAAAAD3/wIAAAADAAAAAAD4/wIAAAACAAAAAAD5/wIAAAACAAAAAAD4/wMAAAACAAAAAAD1/wEAAAADAAAAAAD0/wEAAAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAACAAAAAAD0/wIAAAACAAAAAAD1/wIAAAAAAAAAAADw//P/AAAAAAAAAADv//P/AAAAAAAAAADu//P/AAAAAAAAAADu//T/AAACAAAAAADu//X/AAAAAAAAAADv//X/AAAAAAAAAADw//X/AAAAAAAAAADw//T/AAACAAAAAADv//T/AAACAAAAAADt//P/AAADAAAAAADs//P/AAADAAAAAADr//P/AAADAAAAAADq//P/AAADAAAAAADq//T/AAADAAAAAADr//T/AAACAAAAAADs//T/AAACAAAAAADs//X/AAADAAAAAADt//X/AAADAAAAAADr//X/AAADAAAAAADq//X/AAADAAAAAADt//T/AAACAAAAAAA=")
+tile_set = ExtResource("1_rvslj")
+
+[node name="Abyss" type="TileMapLayer" parent="Floor" unique_id=1963216519]
+tile_map_data = PackedByteArray("AAD1/wAAAAACAAYAAADx//v/AAAAAAYAAADx/wAAAAADAAYAAAD1//v/AAABAAYAAADy/wAAAAACAAEAAADz/wAAAAACAAEAAAD0/wAAAAACAAEAAAD1//z/AAADAAEAAAD1//3/AAADAAEAAAD1//7/AAADAAEAAAD1////AAADAAEAAADy//v/AAABAAEAAADz//v/AAABAAEAAAD0//v/AAABAAEAAADx//z/AAAAAAEAAADx//3/AAAAAAEAAADx//7/AAAAAAEAAADx////AAAAAAEAAADy////AAADAAIAAADz////AAADAAIAAAD0////AAADAAIAAAD0//7/AAADAAIAAAD0//3/AAADAAIAAAD0//z/AAADAAIAAADz//z/AAADAAIAAADy//z/AAADAAIAAADy//3/AAADAAIAAADy//7/AAADAAIAAADz//7/AAADAAIAAADz//3/AAADAAIAAAA=")
+tile_set = ExtResource("1_rvslj")
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1093284763]
+tile_map_data = PackedByteArray("AAAAAP3/AAAAAAQAAAD///3/AAABAAMAAAD9//3/AAACAAMAAAD8//P/AAABAAIAAAD8//r/AAABAAIAAAD8//n/AAACAAQAAAD8//T/AAACAAIAAAD8//f/AAABAAIAAAD8//b/AAACAAQAAAD8//3/AAAAAAIAAAD8//z/AAACAAQAAAAAAPz/AAACAAIAAAAAAPv/AAACAAIAAAAAAPr/AAABAAIAAAAAAPn/AAACAAIAAAAAAPj/AAABAAIAAAAAAPf/AAACAAIAAAAAAPb/AAACAAIAAAAAAPT/AAACAAIAAAAAAPX/AAABAAIAAAAAAPP/AAACAAIAAAAAAPL/AAAAAAMAAAD///L/AAACAAMAAAD+//L/AAACAAMAAAD9//L/AAABAAMAAAD7//z/AAABAAMAAAD5//z/AAACAAIAAAD6//z/AAACAAMAAAD7//n/AAACAAMAAAD6//n/AAABAAMAAAD5//r/AAACAAIAAAD5//v/AAABAAIAAAD8//L/AAABAAMAAAD7//L/AAACAAMAAAD6//L/AAACAAMAAAD5//P/AAABAAIAAAD5//T/AAACAAIAAAD5//b/AAAAAAQAAAD6//b/AAACAAMAAAD5//X/AAACAAIAAAD8//X/AAACAAIAAAD5//3/AAAAAAQAAAD5//n/AAAAAAMAAAD4//n/AAACAAMAAAD3//n/AAABAAQAAAD4//b/AAACAAMAAAD3//f/AAACAAIAAAD1//r/AAACAAIAAAD1//v/AAABAAIAAAD1//3/AAABAAIAAAD1//z/AAACAAIAAAD2//3/AAACAAMAAAD3//3/AAACAAMAAAD4//3/AAACAAMAAAD2//L/AAACAAMAAAD3//L/AAABAAMAAAD4//L/AAACAAMAAAD5//L/AAACAAMAAAD1//P/AAABAAIAAAD1//b/AAAAAAIAAAD2//b/AAACAAMAAAD3//b/AAACAAMAAAD1//X/AAACAAIAAAD1//7/AAACAAIAAAD1////AAACAAIAAAD1/wAAAAACAAIAAAD2/wAAAAABAAMAAAD3/wAAAAACAAMAAAD4/wAAAAABAAMAAAD5/wAAAAACAAMAAAD6/wAAAAAAAAMAAAD6/wEAAAACAAIAAAD6/wIAAAACAAIAAAD6/wMAAAACAAIAAAD6/wQAAAAAAAQAAAD5/wQAAAACAAMAAAD4/wQAAAABAAMAAAD3/wQAAAACAAMAAAD2/wQAAAACAAMAAAD1/wQAAAACAAMAAAD0/wQAAAABAAMAAAD1//L/AAACAAMAAAD0//L/AAACAAMAAADz//L/AAACAAMAAADy//L/AAABAAMAAADx//L/AAACAAMAAADw//P/AAABAAIAAADw//X/AAACAAQAAADw//b/AAACAAIAAADw//f/AAABAAIAAADw//j/AAACAAIAAADw//n/AAABAAIAAADw//r/AAACAAIAAADw//v/AAABAAIAAADw//z/AAABAAIAAADw//3/AAACAAIAAADw//7/AAABAAIAAADw////AAACAAIAAADw/wAAAAAAAAIAAADx/wAAAAACAAMAAADx/wEAAAACAAIAAADx/wIAAAABAAIAAADx/wMAAAACAAIAAADx/wQAAAAAAAIAAADy/wQAAAACAAMAAADz/wQAAAACAAMAAADw//L/AAABAAMAAADs//L/AAABAAMAAADu//X/AAABAAMAAADr//X/AAABAAMAAADt//L/AAACAAMAAADu//L/AAACAAMAAADv//L/AAACAAMAAADv//X/AAACAAMAAADt//X/AAACAAMAAADs//X/AAACAAMAAADr//L/AAACAAMAAADq//L/AAACAAMAAADq//X/AAACAAMAAADp//X/AAAAAAIAAADp//P/AAABAAIAAAABAP7/AAADAAMAAAABAP//AAADAAMAAAABAAAAAAADAAMAAAABAAEAAAADAAMAAAAAAAEAAAADAAMAAAD//wEAAAADAAMAAAD+/wEAAAADAAMAAAD9/wEAAAADAAMAAAD8/wEAAAADAAMAAAD8/wAAAAADAAMAAAD8////AAADAAMAAAD8//7/AAADAAMAAAABAP3/AAADAAMAAADp//T/AAADAAMAAADo//X/AAADAAMAAADo//T/AAADAAMAAADo//P/AAADAAMAAAA=")
+tile_set = ExtResource("1_rvslj")
+
+[node name="MovingPlatform" parent="." unique_id=474127503 instance=ExtResource("5_vcsgt")]
+position = Vector2(-457, -420)
+travel_offset = Vector2(-325, 125)
+
+[node name="Doors" type="Node" parent="." unique_id=1061298890]
+
+[node name="Door" parent="Doors" unique_id=17363339 instance=ExtResource("6_c01mt")]
+position = Vector2(148, -198)
+door_id = "door_02"
+dialogue_node = "Door_02"
+
+[node name="InteractionArea" parent="Doors/Door" index="0" unique_id=804924301]
+dialogue_node = "Door0"
+
+[node name="Door2" parent="Doors" unique_id=452387552 instance=ExtResource("6_c01mt")]
+position = Vector2(338, -267)
+door_id = "door_03"
+dialogue_node = "Door_03"
+
+[node name="InteractionArea" parent="Doors/Door2" index="0" unique_id=804924301]
+dialogue_node = "Door1"
+
+[node name="Door3" parent="Doors" unique_id=1301960300 instance=ExtResource("6_c01mt")]
+position = Vector2(20, -393)
+door_id = "door_05"
+dialogue_node = "Door_05"
+
+[node name="InteractionArea" parent="Doors/Door3" index="0" unique_id=804924301]
+dialogue_node = "Door2"
+
+[node name="Door4" parent="Doors" unique_id=1500966496 instance=ExtResource("6_c01mt")]
+position = Vector2(148, -539)
+door_id = "door_07"
+dialogue_node = "Door_07"
+
+[node name="Door5" parent="Doors" unique_id=1757523718 instance=ExtResource("6_c01mt")]
+position = Vector2(-172, -662)
+door_id = "door_08"
+dialogue_node = "Door_08"
+
+[node name="Door6" parent="Doors" unique_id=1888473860 instance=ExtResource("6_c01mt")]
+position = Vector2(366, -342)
+door_id = "door_04"
+dialogue_node = "Door_04"
+
+[node name="CollisionShape2D" parent="Doors/Door6/Blocker" parent_id_path=PackedInt32Array(1888473860, 1378877209) index="0" unique_id=1116725742]
+disabled = true
+
+[node name="CollisionShape2D2" parent="Doors/Door6/Blocker" parent_id_path=PackedInt32Array(1888473860, 1378877209) index="1" unique_id=907814516]
+disabled = false
+
+[node name="Sprite2D" parent="Doors/Door6" index="2" unique_id=1060452523]
+visible = false
+
+[node name="Sprite2D2" parent="Doors/Door6" index="3" unique_id=912231544]
+visible = true
+
+[node name="Door7" parent="Doors" unique_id=1581113802 instance=ExtResource("6_c01mt")]
+position = Vector2(-150, -387)
+door_id = "door_06"
+dialogue_node = "Door_06"
+
+[node name="CollisionShape2D" parent="Doors/Door7/Blocker" parent_id_path=PackedInt32Array(1581113802, 1378877209) index="0" unique_id=1116725742]
+disabled = true
+
+[node name="CollisionShape2D2" parent="Doors/Door7/Blocker" parent_id_path=PackedInt32Array(1581113802, 1378877209) index="1" unique_id=907814516]
+position = Vector2(-15, -5)
+disabled = false
+
+[node name="Sprite2D" parent="Doors/Door7" index="2" unique_id=1060452523]
+visible = false
+
+[node name="Sprite2D2" parent="Doors/Door7" index="3" unique_id=912231544]
+visible = true
+
+[node name="Door8" parent="Doors" unique_id=121014885 instance=ExtResource("6_c01mt")]
+position = Vector2(113, -97)
+
+[node name="InteractionArea" parent="Doors/Door8" index="0" unique_id=804924301]
+dialogue_node = "Door7"
+
+[node name="CollisionShape2D" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="0" unique_id=1116725742]
+disabled = true
+
+[node name="CollisionShape2D2" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="1" unique_id=907814516]
+disabled = false
+
+[node name="Sprite2D" parent="Doors/Door8" index="2" unique_id=1060452523]
+visible = false
+
+[node name="Sprite2D2" parent="Doors/Door8" index="3" unique_id=912231544]
+visible = true
+
+[node name="Items" type="Node" parent="." unique_id=1296900656]
+
+[node name="Screw1" parent="Items" unique_id=1736956799 instance=ExtResource("7_nxtc6")]
+position = Vector2(-11, -253)
+dialogue_node = "Screw_01"
+
+[node name="Screw2" parent="Items" unique_id=1316081900 instance=ExtResource("7_nxtc6")]
+position = Vector2(144, -344)
+object_id = "screw_02"
+dialogue_node = "Screw_02"
+
+[node name="Screwdriver" parent="Items" unique_id=1386429048 instance=ExtResource("7_nxtc6")]
+position = Vector2(625, -218)
+object_id = "screwdriver_01"
+item_id = "screwdriver"
+dialogue_node = "Screwdriver"
+
+[node name="FancyScrew" parent="Items" unique_id=730325814 instance=ExtResource("7_nxtc6")]
+position = Vector2(-201, -267)
+object_id = "fancy_screw_01"
+item_id = "fancy_screw"
+dialogue_node = "Special_Screw"
+
+[node name="LargeGear" parent="Items" unique_id=1477806183 instance=ExtResource("7_nxtc6")]
+position = Vector2(460, -415)
+object_id = "gear_01"
+item_id = "large_gear"
+dialogue_node = "Gear_01"
+
+[node name="Small_Gear" parent="Items" unique_id=1673455042 instance=ExtResource("7_nxtc6")]
+position = Vector2(-314, -443)
+object_id = "gear_02"
+item_id = "small_gear"
+dialogue_node = "Gear_02"
+
+[node name="Oil" parent="Items" unique_id=1065687488 instance=ExtResource("7_nxtc6")]
+position = Vector2(347, -502)
+object_id = "oil_01"
+item_id = "oil"
+dialogue_node = "Oil"
+
+[node name="Wrench" parent="Items" unique_id=1929993386 instance=ExtResource("7_nxtc6")]
+position = Vector2(-715, -122)
+object_id = "wrench_01"
+item_id = "wrench"
+dialogue_node = "Wrench"
+
+[node name="Note1" parent="Items" unique_id=1073506395 instance=ExtResource("7_nxtc6")]
+position = Vector2(602, -317)
+object_id = "note_01"
+item_id = "note"
+dialogue_node = "Note_01"
+
+[node name="Note2" parent="Items" unique_id=889748881 instance=ExtResource("7_nxtc6")]
+position = Vector2(155, -459)
+object_id = "note_02"
+item_id = "note"
+dialogue_node = "Note_02"
+
+[node name="NPCs" type="Node" parent="." unique_id=23469532]
+
+[node name="Researcher" parent="NPCs" unique_id=1226488315 instance=ExtResource("6_nxtc6")]
+position = Vector2(-291, -323)
+
+[node name="Label" parent="NPCs/Researcher" index="2" unique_id=1113051845]
+metadata/_edit_use_anchors_ = true
+
+[node name="ResearchIntern" parent="NPCs" unique_id=1702719188 instance=ExtResource("6_nxtc6")]
+position = Vector2(-96, -328)
+dialogue_node = "ResearchIntern"
+
+[node name="Label" parent="NPCs/ResearchIntern" index="2" unique_id=1113051845]
+text = "ResearchIntern"
+metadata/_edit_use_anchors_ = true
+
+[node name="Engineer" parent="NPCs" unique_id=634264508 instance=ExtResource("6_nxtc6")]
+position = Vector2(277, -447)
+dialogue_node = "Engineer"
+
+[node name="Label" parent="NPCs/Engineer" index="2" unique_id=1113051845]
+text = "Engineer"
+metadata/_edit_use_anchors_ = true
+
+[node name="Construct" parent="NPCs" unique_id=2022811573 instance=ExtResource("6_nxtc6")]
+position = Vector2(-561, -124)
+dialogue_node = "Construct"
+
+[node name="Label" parent="NPCs/Construct" index="2" unique_id=1113051845]
+metadata/_edit_use_anchors_ = true
+
+[node name="Machines" type="Node" parent="." unique_id=636277618]
+
+[node name="Machine1" parent="Machines" unique_id=764082196 instance=ExtResource("6_nxtc6")]
+position = Vector2(-481, -486)
+dialogue_node = "Platform_Control"
+
+[node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
+text = "Machine1"
+metadata/_edit_use_anchors_ = true
+
+[node name="Machine2" parent="Machines" unique_id=1076139950 instance=ExtResource("6_nxtc6")]
+position = Vector2(-944, -194)
+dialogue_node = "Air_Purifier"
+
+[node name="Label" parent="Machines/Machine2" index="2" unique_id=1113051845]
+text = "Machine1"
+metadata/_edit_use_anchors_ = true
+
 [node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
 z_index = 101
 
@@ -228,8 +304,18 @@ z_index = 101
 [editable path="Doors/Door8"]
 [editable path="Items/Screw1"]
 [editable path="Items/Screw2"]
+[editable path="Items/Screwdriver"]
+[editable path="Items/FancyScrew"]
+[editable path="Items/LargeGear"]
+[editable path="Items/Small_Gear"]
+[editable path="Items/Oil"]
+[editable path="Items/Wrench"]
+[editable path="Items/Note1"]
+[editable path="Items/Note2"]
 [editable path="NPCs/Researcher"]
 [editable path="NPCs/ResearchIntern"]
 [editable path="NPCs/Engineer"]
+[editable path="NPCs/Construct"]
 [editable path="Machines/Machine1"]
+[editable path="Machines/Machine2"]
 [editable path="Player"]
