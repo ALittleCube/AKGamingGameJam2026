@@ -1,6 +1,7 @@
 title: Start
 ---
 <<declare $purifyer = false>>
+<<declare $note = false>>
 
 ===
 
@@ -81,12 +82,15 @@ Construct: If yo turn the air purifyer on. They will live. But you can also. Man
 Construct: Do consider saving us. Too many died. Humans are. Evil.  When humans gone. We can be. Free.
 ===
 
+//////////////
 title: Object0
 ---
 An object. You pick it up.
 <<open_door Player "door_01">>
 <<activate_platform Player "platform_01">>
 ===
+//////////////
+
 
 title: Door_01
 ---
@@ -124,15 +128,15 @@ The panel for this door shows red and the following symbols - moon, triangle, ov
 title: Door_03
 ---
 You see a bigger door infront of you, blocking the main hall. It seems the mechanism to open it has gotten lose. 
-//<<if no note or tools >>
+<<if !$note and !has_item("screw") and !has_item("screwdriver")>>
 You will have to find some tool around to make this work.
-//<<elseif note but no tools>>
+<<elseif $note and !has_item("screw") and !has_item("screwdriver")>>
 The note you found suggests you need to put a screw in the third position. It should be possible to find one around here. And a screwdriver.
-//<<elseif no note but screw>>
+<<elseif !$note and has_item("screw") and !has_item("screwdriver")>>
 You have the screw you found earlier. It might work, if you put it in the right place, but you need a tool to do so.
-//<<elseif no note but screwdriver>>
+<<elseif !$note and !has_item("screw") and has_item("screwdriver")>>
 You found a screwdriver around. That might help fix the mechanism, if you had a screw to go along with it.
-//<<elseif no note but tools>>
+<<elseif !$note and has_item("screw") and has_item("screwdriver")>>
 You have a screw and the necessary tool to put it in. But which location would be the most important? The are three holes that could fit. 
 -> First.
 	You put the screw in and attemt to open the door, but it doesn't budge. Perhaps you could find a clue around. Or simply try your luck again.
@@ -140,13 +144,13 @@ You have a screw and the necessary tool to put it in. But which location would b
 	You start putting the screw in, but not a moment later you realize the hole is made for a shorter screw then the one you found. If there are no other screws around, it would have to be one of the other holes.
 -> Third.
 	You place the screw into the third hole and try activating the mechanism. It is slow and takes a while until you hear the slow ratteling of the clanking gears turn and the door screeching open.
-	//<<remove_item screw>>
+	<<remove_item player "screw" 1>>
 	<<open_door Player "door_03">>
-//<<elseif note and screw>>
+<<elseif $note and has_item("screw") and !has_item("screwdriver")>>
 The note you have says that you need to put a screw in the third position.  You have the screw. All that remains is a screwdriver.
-//<<elseif note and screwdriver>>
+<<elseif $note and !has_item("screw") and has_item("screwdriver")>>
 The note suggests a screw would fix this mechanism. You have the tool to put it in. There must be a screw somewhere around here too.
-//<<else>>
+<<else>>
 You have a screw and a screwdriver. According to the note, that should be everything you need to be able to get this thing to work. If this is correct, the third hole shold be the one to fix the mechanism. Which place do you place the screw in?
 -> First.
 	You put the screw in and attemt to open the door, but it doesn't budge. Perhaps you could find a clue around. Or simply try your luck again.
@@ -154,9 +158,9 @@ You have a screw and a screwdriver. According to the note, that should be everyt
 	You start putting the screw in, but not a moment later you realize the hole is made for a shorter screw then the one you found. If there are no other screws around, it would have to be one of the other holes.
 -> Third.
 	You place the screw into the third hole and try activating the mechanism. It is slow and takes a while until you hear the slow ratteling of the clanking gears turn and the door screeching open.
-	//<<remove_item screw>>
+	<<remove_item Player "screw" 1>>
 	<<open_door Player "door_03">>
-//<<endif>>
+<<endif>>
 ===
 
 title: Door_04
@@ -175,24 +179,25 @@ The panel on the door shows green. The symbols are - flower, apple, suare, star,
 
 title: Door_05
 ---
-You aproach another main door, separating the hall from the next room. The mechanist for this one seems to be out of order as well.
-//<<if nothing>>
+You aproach another main door, separating the hall from the next room. The mechanism for this one seems to be out of order as well.
+<<if !has_item("screw") and !has_item("large_gear")>>
 There must be some way to open this door, perhaps similarly to the last one. There should be some docmentation around.
-//<<elseif screw>>
+<<elseif has_item("screw") and !has_item("large_gear")>>
 You found a screw, but looking at the mechanism, it doesn't seem that will be enough to fix it this time. 
-//<<elseif clog>>
-You found an instruction to attach a clog to the right-most clog of the mechanism and the necessary clog. Now you just need something to secure it with.
-//<<else>>
-The note you found instructed to attach a clog to one part of the mechanism. You have both the clog and a screw to secure it. Where do you attach it to?
--> The right-most clog.
-	You install the clog and bring the mechanism to life. It turns a few times, then the door slowly pushes itself to the side.
-	//<<remove screw>>
-	//<<remove clog>>
+<<elseif !has_item("screw") and has_item("large_gear")>>
+You found an instruction to attach a gear wheel to the right-most cog of the mechanism and the necessary gear wheel. Now you just need something to secure it with.
+<<else>>
+The note you found instructed to attach a gear to one part of the mechanism. You have both the gear wheel and a screw to secure it. Where do you attach it to?
+-> The right-most gear.
+	You install the gear and bring the mechanism to life. It turns a few times, then the door slowly pushes itself to the side.
+	<<remove_item Player "screw" 1>>
+	<<remove_item Player "large_gear" 1>>
 	<<open_door Player "door_05">>
 -> The door handle.
-	You try to place the clog on the door handle, but you can't seem to find a way to properly attach it in any way that would connect to the mechanism at all. 
--> The center clog.
-	You attach it to the center clog and try bringing the mechanism to life. The clogs start turning, yet it never reaches the center clog. Nothing happens.
+	You try to place the gear on the door handle, but you can't seem to find a way to properly attach it in any way that would connect to the mechanism at all. 
+-> The center gear wheel.
+	You attach it to the center gear and try bringing the mechanism to life. The clogs start turning, yet it never reaches the center gear wheel. Nothing happens.
+<<endif>>
 ===
 
 title: Door_06
@@ -216,7 +221,7 @@ The panel shows blue, with the folowing symbols below - heart, flower, moon squa
 	The door rattles and comes to life.
 	<<open_door Player "door_07">>
 -> heart, star
-	You swear you hear a clog turning. But then it stops and the door remains closed.
+	You swear you hear a cog turning. But then it stops and the door remains closed.
 	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
 -> flower, square
 	A beeping plays for a while, alsmost like a mechanic song. Then it stopps. Nothing happens.
@@ -228,9 +233,9 @@ title: Door_08
 <<once>>
 The backdoor doesn't have much of an imposing image. In fact it nearly blends in with the wall. Only the small mechanism on the side truely gives away it's existence.
 <<endonce>>
-//<<if special screw and wrench>>
+<<if has_item("fancy_screw") and has_item("wrench")>>
 You put in the special screw you into a fitting slot, then tweak part of the mechanism with the wrench. A moment later the door is ready to open.
-//<<remove screw>>
+<<remove_item Player "fancy_screw" 1>>
 <<open_door Player "door_08">>
 <<if $purifyer == true>>
 You know you have activated the air purifying process, so it should be as safe as it will get for the remaining people to leave. do you call them?
@@ -253,53 +258,53 @@ You haven't activated the air purifyer. If you call the humans out now, they wil
 	This crystaline really is something special.
 	And you are safe now.
 <<endif>>
-//<<elseif special screw>>
+<<elseif has_item("fancy_screw") and !has_item("wrench")>>
 You have the right screw for the door, but there are some other adjustments, that need to be made. A wrench would be helpful with that.
-//<<elseif wrench>>
+<<elseif !has_item("fancy_screw") and has_item("wrench")>>
 You have a wrench to work on parts of the door, but it still needs a screw - a different one than you used before.
-//<<else>>
+<<else>>
 You don't have the tools to open this door yet.
-//<<endif>>
+<<endif>>
 ===
 
-title: Plattform_Control
+title: Platform_Control
 ---
 <<once>>
-You stand at the edge of a small chasm. It doesn't go down too far, but definately enough to harm someone who might fall in. At the other side you see a room with a machine that your experienced eyes identify as an air purifier.
+You stand at the edge of a small abyss. It doesn't go down too far, but definately enough to harm someone who might fall in. At the other side you see a room with a machine that your experienced eyes identify as an air purifier.
 Next to you is a control consol, possibly for something that could help you get accross. But its gears seem to have turned a little rusty.
 <<endonce>>
-//<<if oil>>
+<<if has_item("oil")>>
 You have some oil on you and decide to try smearing it in. 
-A few moments later the gears are turning.Another moment later, a platform appears, automatically moving from one side to another.
-//<<remove oil>>
-//<<activate plattform>>
-//<<else>>
+A few moments later the gears are turning. Another moment later, a platform appears, automatically moving from one side to another.
+<<remove_item Player "oil" 1>>
+<<activate_platform Player "platform_01>>
+<<else>>
 There might be a way to get them to move, but you don't have anything helpful n you right now.
-//<<endif>>
+<<endif>>
 ===
 
 title: Air_Purifier
 ---
 <<once>>
 You analyse the massive air purifier before you. That is definately something that could clear the air even in this massive room, if it works right.
-You look for anything missing and realize there is a small space where the clogs aren't connected. Another one wold be needed to fill the space. Adittionally, some of the screws seem to be out of place and these don't have the indents for a screwdriver. A wrench might do the job though.
+You look for anything missing and realize there is a small space where the gears aren't connected. Another one would be needed to fill the space. Adittionally, some of the screws seem to be out of place and these don't have the indents for a screwdriver. A wrench might do the job though.
 <<endonce>>
-//<<if clog and wrench>>
-You pull out the clog and wrech you have collected and start working on the machine. It takes a bit to finish but it finally works again.
-//<<remove clog>>
+<<if has_item("small_gear") and has_item("wrench")>>
+You pull out the small gear and wrench you have collected and start working on the machine. It takes a bit to finish but it finally works again.
+<<remove_item Player "small_gear" 1>>
 You do see two buttons on it though. One to start the machine and another that you believe would be able to intensify the dangerous particles in the air.  Which do you press?
 -> The button for purifying.
 	The machine produces a plephora of metalic noises, assuuring you it is now working.
 	<<set $purifyer = true>>
 -> The button for spreading.
 	The machine's sounds echo through the room like a looming shadow of doom.
-//<<elseif clog>>
-You have a clog that would fit the size, but you still need something to activate the screw-problem.
-//<<elseif wrench>>
-You have a wrench that would work for the screws yet no clog to fill the gap.
-//<<else>>
-You don't have anything useful on hand right now. mayber you can find something lying around.
-//<<endif>>
+<<elseif has_item("small_gear") and !has_item("wrench")>>
+You have a small gear that would fit the size, but you still need something to activate the screw-problem.
+<<elseif !has_item("small_gear") and has_item("wrench")>>
+You have a wrench that would work for the screws yet no gear wheel to fill the gap.
+<<else>>
+You don't have anything useful on hand right now. Maybe you can find something lying around.
+<<endif>>
 ===
 
 title: Note_01
@@ -308,6 +313,7 @@ You find a note on scatered on the ground in hasty handwriting.
 The note reads: It's the third hole! The third! That's the one that always loses a damn screw. 
 That is followed by an illegible scrible, ending with an only sligthly better and just barely ledgible line.
 The last line: ...know where to find the extra screws and screwdrivers.
+<<set $note to true>>
 ===
 
 title: Note_02
@@ -320,56 +326,56 @@ The latest entry states: One of the constructs has gotten out of hand. We could 
 
 title: Screwdriver
 ---
-You see a toolbox and decide to looc inside. Most of the items seem to have been removed, but you do find a screwdriver that could come in handy.
-//<<add screwdriver>>
+You see a toolbox and decide to look inside. Most of the items seem to have been removed, but you do find a screwdriver that could come in handy.
+<<pickup_item Player "screwdriver" "screwdriver_01">>
 ===
 
 title: Screw_01
 ---
 You find a loose screw on a panel in the wall. The panel doesn't show any signs of moving, being held by a couple other screws. 
-//<<add screw>>
+<<pickup_item Player "screw" "screw_01">>
 ===
 
 title: Screw_02
 ---
 You stumble upon a body - an older man in a labcoat sprawled out just in front of the next main door. He seemed to have fallen, and promptly died. There might not be as many people to save as your superiors were hoping for.
 Next to the man, looking like it had rolled out of his pocket, was a screw. The same kind you had used before.
-//<<add screw>> 
+<<pickup_item Player "screw" "screw_02">>
 ===
 
 title: Special_Screw
 ---
 You take y look at the machine, which seems like a combination of varios research tools. You make out a microscope, some build in vials, a weight measuring system.
 The screws here look differently from the ones you used for the doors. This might be useful for something important.
-//<<add special screw>>
+<<pickup_item Player "fancy_screw" "fancy_screw_01">>
 ===
 
-title: Clog_01
+title: Gear_01
 ---
 You find a piece of paper neatly placed on a metal table, perfectly in the middle and parallel to the walls of the corner it was in. Even the table that had obviously seen better days didn't fit the corner this nicely. 
 You take a look at the writing, crafted with such precision and the obvious intend to have the most readable thing in existence, the words barely looked like written by hand anymore.
-The instructions on the note say: In case the door to the main hall breaks while I am unavailable - which should never happen - use the clog here to repair it. screw it onto the closest clog to the right wall.
-You look to the side and see a clog lay there, specifically placed to be sed for emergency case - like the one you were in right now.
-//<<add clog to inventory>>
+The instructions on the note say: In case the door to the main hall breaks while I am unavailable - which should never happen - use the gear wheel here to repair it. screw it onto the closest gear to the right wall.
+You look to the side and see a large gear lay there, specifically placed to be used for emergency cases - like the one you are in right now.
+<<pickup_item Player "large_gear" "gear_01">>
 ===
 
-title: Clog_02
+title: Gear_02
 ---
-You see a clog, smaller than the one you have held before, in a corner on the ground. Not immediately seeing where this could belong to, you take if with you for now.
-//<<add clog>>
+You see a gear wheel, smaller than the one you have held before, in a corner on the ground. Not immediately seeing where this could belong to, you take if with you for now.
+<<pickup_item Player "small_gear" "gear_02">>
 ===
 
 title: Oil
 ---
 There is a slight hum eminating from the machines in the engine room as if this was the only room where anything was still working without your help.
 Between two machines you find a small kanister of oil for making the machines run smoother and awoiding rust from building. It might be useful somewhere here.
-//<<add oil>>
+<<pickup_item Player "oil" "oil_01">>
 ===
 
 title: Wrench
 ---
 Not a step away from the air purifier yo see a wench lying around. A helpful tool for repairs.
-//add wrench>>
+<<pickup_item Player "wrench" "wrench_01">>
 ===
 
 
