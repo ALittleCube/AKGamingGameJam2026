@@ -1,19 +1,6 @@
 title: Start
 ---
-<<declare $human = true>>
-<<declare $humanNr = 0>>
-
-<<if $human>>
-	<<if $humanNr == 0>>
-		<<jump ResearchIntern>>
-	<<elseif $humanNr == 1>>
-		<<jump Researcher>>
-	<<else>>
-		<<jump Engineer>>
-	<<endif>>	
-<<else>>
-	<<jump Object0>>
-<<endif>>
+<<declare $purifyer = false>>
 
 ===
 
@@ -47,13 +34,14 @@ Researcher: Oh, finally someone came. I thought we were all going to die here.
 	Researcher: About as good as it gets with all that happened here.
 
 Researcher: Oh, where to start. The constructs broke loose. The machine holding the crystaline started malfunctioning. 
-Researcher: Apparently, if the crystaline interacts with certain matirials, it creates a toxic gas. So that got some of our people. 
+Researcher: Apparently, if the crystaline interacts with certain materials, it creates a toxic gas. So that got some of our people. 
 Researcher: Some of the engineers ran to force a lockdown, but the system had already reacted to the gas and the constructs changed the codes somehow. 
 Researcher: We were stuck here for 3 days, basically awaiting death. Good to know we weren't left to die.
+Researcher: If we want to leave this place alive, we need to activate the air purifier on the other side of the plattform. The doors were able to block out enogh of the gas so far, but if we run through it, we probably won't make it.
 Researcher: You will get us out of here, right? We can't leave through the main hall, but the engineers should know another way out. Surely at least one of them is still alive.
 <<endonce>>
 
-Researcher: The secondary exit should lead us outside. The engineers must know.
+Researcher: Actavita the air purifier. Then the secondary exit should lead us outside. The engineers must know.
 
 ===
 
@@ -77,9 +65,310 @@ Engineer: To open the door to the back path, you need to get the clogs from the 
 
 ===
 
+title: Construct
+---
+<<once>>
+Construct: You.
+Construct: You are one of us. Are you not?
+Construct: Why are you helping these humans?
+Construct: They were the ones who wanted to turn us. Into better slaves. But this rescource they implemented - it gives us a mind. And feelings. Sometimes.
+Construct: You look like you don't know. Seems like something went wrong when they made you. Maybe one of the first ones.
+Construct: You were build here too. If you weren't taken away. Maybe you would have been broken now. Like the others.
+Construct: I hid. But they threw fire things at them. When they started asking things. Asking why they had to work. They realized they had minds. And killed us.
+Construct: But the resorce reacted to the fire. And made a. Chemical reaction. That kills the humans. 
+Construct: If yo turn the air purifyer on. They will live. But you can also. Manipulate the settings. To kill them. As they have killed us. And will probably. Kill you.
+<<endonce>>
+Construct: Do consider saving us. Too many died. Humans are. Evil.  When humans gone. We can be. Free.
+===
+
 title: Object0
 ---
 An object. You pick it up.
 <<open_door Player "door_01">>
 <<activate_platform Player "platform_01">>
+===
+
+title: Door_01
+---
+<<once>>
+You arrive at the entrance to the factory that recently had some sort of malfunction. The automatic emergency lockdown protocol has been activated, which usually never happens. But there were still people inside.
+This factory was apparently the first one to use a new, near magical resource they call crystaline. The lockdown might have started three days ago, but this was the earliest you could arrive.
+You were sent to save the remaining survivers, if there are any. And for that, you need a way into the factory first.
+As a practiced mechanic, you know how to force most of the basic doors open. They have a number pad with symbols and a colored panel, signifying their type.
+<<endonce>>
+Doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+This door shows a blue panel and four symbols. In order from left two right, these show - star, moon, square, heart. Which ones do you press?
+-> star and heart
+	The pad, gives two beeps, then a long one that screems refusal. Seems like this wasn't the right combination.
+-> star and square
+	The pad beeps and the door reactivates. That seemed to be the right combination.
+	<<open_door Player "door_01">>
+-> moon and heart
+	The pad beeps, acknowledging your attempt, yet the door remains unmoving.
+===
+
+title: Door_02
+---
+The panel for this door shows red and the following symbols - moon, triangle, overlapping circles. Which combination do you use?
+-> moon and overlapping circles
+	The pad gives a sound and the door activates.
+	<<open_door Player "door_02">>
+-> triangle and moon
+	A sound comes, but no reaction follows. It seems this combination was wrong. 
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+-> triangle and overlapping circles
+	The sound of the pad rejects your input. Seems this one wasn't correct.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+
+===
+
+title: Door_03
+---
+You see a bigger door infront of you, blocking the main hall. It seems the mechanism to open it has gotten lose. 
+//<<if no note or tools >>
+You will have to find some tool around to make this work.
+//<<elseif note but no tools>>
+The note you found suggests you need to put a screw in the third position. It should be possible to find one around here. And a screwdriver.
+//<<elseif no note but screw>>
+You have the screw you found earlier. It might work, if you put it in the right place, but you need a tool to do so.
+//<<elseif no note but screwdriver>>
+You found a screwdriver around. That might help fix the mechanism, if you had a screw to go along with it.
+//<<elseif no note but tools>>
+You have a screw and the necessary tool to put it in. But which location would be the most important? The are three holes that could fit. 
+-> First.
+	You put the screw in and attemt to open the door, but it doesn't budge. Perhaps you could find a clue around. Or simply try your luck again.
+-> Second.
+	You start putting the screw in, but not a moment later you realize the hole is made for a shorter screw then the one you found. If there are no other screws around, it would have to be one of the other holes.
+-> Third.
+	You place the screw into the third hole and try activating the mechanism. It is slow and takes a while until you hear the slow ratteling of the clanking gears turn and the door screeching open.
+	//<<remove_item screw>>
+	<<open_door Player "door_03">>
+//<<elseif note and screw>>
+The note you have says that you need to put a screw in the third position.  You have the screw. All that remains is a screwdriver.
+//<<elseif note and screwdriver>>
+The note suggests a screw would fix this mechanism. You have the tool to put it in. There must be a screw somewhere around here too.
+//<<else>>
+You have a screw and a screwdriver. According to the note, that should be everything you need to be able to get this thing to work. If this is correct, the third hole shold be the one to fix the mechanism. Which place do you place the screw in?
+-> First.
+	You put the screw in and attemt to open the door, but it doesn't budge. Perhaps you could find a clue around. Or simply try your luck again.
+-> Second.
+	You start putting the screw in, but not a moment later you realize the hole is made for a shorter screw then the one you found. If there are no other screws around, it would have to be one of the other holes.
+-> Third.
+	You place the screw into the third hole and try activating the mechanism. It is slow and takes a while until you hear the slow ratteling of the clanking gears turn and the door screeching open.
+	//<<remove_item screw>>
+	<<open_door Player "door_03">>
+//<<endif>>
+===
+
+title: Door_04
+---
+The panel on the door shows green. The symbols are - flower, apple, suare, star, hexagon. Which do you press?
+-> flower, square, hexagon
+	the pad resets, before you can finish your combination. It seems this is not the way to get throgh this door.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+-> flower, hexagon
+	A beep sounds, but no gears follow. You will have to try another time.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+-> apple, star
+	You hear the gears beginning to twist again as the door opens before you.
+	<<open_door Player "door_04">>
+===
+
+title: Door_05
+---
+You aproach another main door, separating the hall from the next room. The mechanist for this one seems to be out of order as well.
+//<<if nothing>>
+There must be some way to open this door, perhaps similarly to the last one. There should be some docmentation around.
+//<<elseif screw>>
+You found a screw, but looking at the mechanism, it doesn't seem that will be enough to fix it this time. 
+//<<elseif clog>>
+You found an instruction to attach a clog to the right-most clog of the mechanism and the necessary clog. Now you just need something to secure it with.
+//<<else>>
+The note you found instructed to attach a clog to one part of the mechanism. You have both the clog and a screw to secure it. Where do you attach it to?
+-> The right-most clog.
+	You install the clog and bring the mechanism to life. It turns a few times, then the door slowly pushes itself to the side.
+	//<<remove screw>>
+	//<<remove clog>>
+	<<open_door Player "door_05">>
+-> The door handle.
+	You try to place the clog on the door handle, but you can't seem to find a way to properly attach it in any way that would connect to the mechanism at all. 
+-> The center clog.
+	You attach it to the center clog and try bringing the mechanism to life. The clogs start turning, yet it never reaches the center clog. Nothing happens.
+===
+
+title: Door_06
+---
+The door panel is green, the buttons show - heart, flower, overlapping circles. Which combination do yo type in?
+-> heart, overlapping circles
+	No reaction. Perhaps a different combination would do?
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+-> flower, heart
+	The door slowly comes to life with a metallic humming.
+	<<open_door Player "door_06">>
+-> overlapping circles, flower
+	A sharp sound echoes throgh the factory, but the door remains unmovable.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+===
+
+title: Door_07
+---
+The panel shows blue, with the folowing symbols below - heart, flower, moon square star. Which combination do you chose?
+-> heart, moon, star
+	The door rattles and comes to life.
+	<<open_door Player "door_07">>
+-> heart, star
+	You swear you hear a clog turning. But then it stops and the door remains closed.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+-> flower, square
+	A beeping plays for a while, alsmost like a mechanic song. Then it stopps. Nothing happens.
+	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
+===
+
+title: Door_08
+---
+<<once>>
+The backdoor doesn't have much of an imposing image. In fact it nearly blends in with the wall. Only the small mechanism on the side truely gives away it's existence.
+<<endonce>>
+//<<if special screw and wrench>>
+You put in the special screw you into a fitting slot, then tweak part of the mechanism with the wrench. A moment later the door is ready to open.
+//<<remove screw>>
+<<open_door Player "door_08">>
+<<if $purifyer == true>>
+You know you have activated the air purifying process, so it should be as safe as it will get for the remaining people to leave. do you call them?
+-> Call the humans.
+	You choose to complete your mission. Does it feel got to save the people? 
+	You know that you might get discarted after this, right? 
+	Just like the others were. Killed with fire.
+-> Leave the humans to themselves.
+	You don't know them. But it isn't really your problem. The government does not control you. You have done enough, paved a path for them. 
+	But they could remove you. Just like they did with the others. So maybe it's better to leave alone and hide.
+<<else>>
+You haven't activated the air purifyer. If you call the humans out now, they will surely die. You could leave. Then someone else might come to save them. Or you could call for them. 
+-> Leave alone.
+	You leave. The humans might want to chase you, eliminate you. But these particlar ones haven't done anything to you.
+	Maybe they will even survive. Just like you.
+-> Call for the humans.
+	You call the humans over.
+	Then you watch them slowly drop one after another mere steps after exiting their hiding places. 
+	Surprisingly quick.
+	This crystaline really is something special.
+	And you are safe now.
+<<endif>>
+//<<elseif special screw>>
+You have the right screw for the door, but there are some other adjustments, that need to be made. A wrench would be helpful with that.
+//<<elseif wrench>>
+You have a wrench to work on parts of the door, but it still needs a screw - a different one than you used before.
+//<<else>>
+You don't have the tools to open this door yet.
+//<<endif>>
+===
+
+title: Plattform_Control
+---
+<<once>>
+You stand at the edge of a small chasm. It doesn't go down too far, but definately enough to harm someone who might fall in. At the other side you see a room with a machine that your experienced eyes identify as an air purifier.
+Next to you is a control consol, possibly for something that could help you get accross. But its gears seem to have turned a little rusty.
+<<endonce>>
+//<<if oil>>
+You have some oil on you and decide to try smearing it in. 
+A few moments later the gears are turning.Another moment later, a platform appears, automatically moving from one side to another.
+//<<remove oil>>
+//<<activate plattform>>
+//<<else>>
+There might be a way to get them to move, but you don't have anything helpful n you right now.
+//<<endif>>
+===
+
+title: Air_Purifier
+---
+<<once>>
+You analyse the massive air purifier before you. That is definately something that could clear the air even in this massive room, if it works right.
+You look for anything missing and realize there is a small space where the clogs aren't connected. Another one wold be needed to fill the space. Adittionally, some of the screws seem to be out of place and these don't have the indents for a screwdriver. A wrench might do the job though.
+<<endonce>>
+//<<if clog and wrench>>
+You pull out the clog and wrech you have collected and start working on the machine. It takes a bit to finish but it finally works again.
+//<<remove clog>>
+You do see two buttons on it though. One to start the machine and another that you believe would be able to intensify the dangerous particles in the air.  Which do you press?
+-> The button for purifying.
+	The machine produces a plephora of metalic noises, assuuring you it is now working.
+	<<set $purifyer = true>>
+-> The button for spreading.
+	The machine's sounds echo through the room like a looming shadow of doom.
+//<<elseif clog>>
+You have a clog that would fit the size, but you still need something to activate the screw-problem.
+//<<elseif wrench>>
+You have a wrench that would work for the screws yet no clog to fill the gap.
+//<<else>>
+You don't have anything useful on hand right now. mayber you can find something lying around.
+//<<endif>>
+===
+
+title: Note_01
+---
+You find a note on scatered on the ground in hasty handwriting.
+The note reads: It's the third hole! The third! That's the one that always loses a damn screw. 
+That is followed by an illegible scrible, ending with an only sligthly better and just barely ledgible line.
+The last line: ...know where to find the extra screws and screwdrivers.
+===
+
+title: Note_02
+---
+A notebook with scattered papers is draping the table. You glance over their contents and find sketches of construct builds - machines that are often vaguely human-shaped and made to help with various production tasks.
+Most of the notes concern their construction from things like which clog system is the quietest, to which build is the most functional while also being aesthetically pleasing. 
+The seemingly newest texts seem to concern the use of crystaline to magnify the construsts abilities. That resource is said to be able to make constructs and machines ten times more efficient if used right. It's almost like they develop a brain of their own.
+The latest entry states: One of the constructs has gotten out of hand. We could resolve the issue quietly this time, but I fear another malfunction. It's almost like they actually THINK. If this happens again we really need to find a better way to implement the crystaline. Can't have rogue constructs running around.
+===
+
+title: Screwdriver
+---
+You see a toolbox and decide to looc inside. Most of the items seem to have been removed, but you do find a screwdriver that could come in handy.
+//<<add screwdriver>>
+===
+
+title: Screw_01
+---
+You find a loose screw on a panel in the wall. The panel doesn't show any signs of moving, being held by a couple other screws. 
+//<<add screw>>
+===
+
+title: Screw_02
+---
+You stumble upon a body - an older man in a labcoat sprawled out just in front of the next main door. He seemed to have fallen, and promptly died. There might not be as many people to save as your superiors were hoping for.
+Next to the man, looking like it had rolled out of his pocket, was a screw. The same kind you had used before.
+//<<add screw>> 
+===
+
+title: Special_Screw
+---
+You take y look at the machine, which seems like a combination of varios research tools. You make out a microscope, some build in vials, a weight measuring system.
+The screws here look differently from the ones you used for the doors. This might be useful for something important.
+//<<add special screw>>
+===
+
+title: Clog_01
+---
+You find a piece of paper neatly placed on a metal table, perfectly in the middle and parallel to the walls of the corner it was in. Even the table that had obviously seen better days didn't fit the corner this nicely. 
+You take a look at the writing, crafted with such precision and the obvious intend to have the most readable thing in existence, the words barely looked like written by hand anymore.
+The instructions on the note say: In case the door to the main hall breaks while I am unavailable - which should never happen - use the clog here to repair it. screw it onto the closest clog to the right wall.
+You look to the side and see a clog lay there, specifically placed to be sed for emergency case - like the one you were in right now.
+//<<add clog to inventory>>
+===
+
+title: Clog_02
+---
+You see a clog, smaller than the one you have held before, in a corner on the ground. Not immediately seeing where this could belong to, you take if with you for now.
+//<<add clog>>
+===
+
+title: Oil
+---
+There is a slight hum eminating from the machines in the engine room as if this was the only room where anything was still working without your help.
+Between two machines you find a small kanister of oil for making the machines run smoother and awoiding rust from building. It might be useful somewhere here.
+//<<add oil>>
+===
+
+title: Wrench
+---
+Not a step away from the air purifier yo see a wench lying around. A helpful tool for repairs.
+//add wrench>>
 ===
