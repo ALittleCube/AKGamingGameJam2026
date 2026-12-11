@@ -9,6 +9,17 @@ extends CharacterBody2D
 @onready var interaction_label: Label = $InteractionLabel
 
 
+# ==========================================
+# INVENTAR
+# ==========================================
+var screw_count: int = 0
+var fancy_screw_count: int = 0
+var screwdriver_count: int = 0
+var small_gear_count: int = 0
+var large_gear_count: int = 0
+var oil_count: int = 0
+var wrench_count: int = 0
+
 # Bewegung
 #Geschwindigkeit des Spielers
 const SPEED = 200.0
@@ -29,6 +40,10 @@ func _ready() -> void:
 	# Interaktionssignale verbinden
 	interaction_area.area_entered.connect(_on_area_entered)
 	interaction_area.area_exited.connect(_on_area_exited)
+	
+	# Inventar-Getter für Yarn Spinner registrieren
+	yarn_dialogue_runner.add_function("has_item", has_item)
+	yarn_dialogue_runner.add_function("get_item_count", get_item_count)
 
 	# Auf das Ende eines Dialogs warten
 	yarn_dialogue_runner.dialogue_completed.connect(_on_dialogue_completed)
@@ -42,16 +57,15 @@ func _physics_process(delta: float) -> void:
 	# ======================================
 	# 1. MIT DER PLATTFORM MITBEWEGEN
 	# ======================================
-	if is_on_moving_platform and is_instance_valid(moving_platform):
-
-		var platform_motion: Vector2 = moving_platform.call(
-			"get_frame_motion"
-		)
-
-		# Player um exakt dieselbe Strecke bewegen
-		# wie die Plattform in diesem Frame.
-		if platform_motion.length_squared() > 0.0:
-			move_and_collide(platform_motion)
+	#if is_on_moving_platform and is_instance_valid(moving_platform):
+		#var platform_motion: Vector2 = moving_platform.call(
+			#"get_frame_motion"
+		#)
+#
+		## Player um exakt dieselbe Strecke bewegen
+		## wie die Plattform in diesem Frame.
+		#if platform_motion.length_squared() > 0.0:
+			#move_and_collide(platform_motion)
 
 
 	# ======================================
@@ -182,6 +196,94 @@ func _on_dialogue_completed() -> void:
 	update_current_interactable()
 
 
+
+# ==========================================
+# INVENTAR-FUNKTIONEN
+# ==========================================
+
+# Gegenstände hinzufügen
+func add_item(item_id: String, amount: int = 1) -> bool:
+	if amount <= 0:
+		return false
+
+	match item_id:
+		"screw":
+			screw_count += amount
+		"fancy_screw":
+			fancy_screw_count += amount
+		"screwdriver":
+			screwdriver_count += amount
+		"small_gear":
+			small_gear_count += amount
+		"large_gear":
+			large_gear_count += amount
+		"oil":
+			oil_count += amount
+		"wrench":
+			wrench_count += amount
+		_:
+			push_warning("Unbekannte Item-ID: " + item_id)
+			return false
+
+	return true
+
+
+# Anzahl eines Gegenstands abfragen
+func get_item_count(item_id: String) -> int:
+	match item_id:
+		"screw":
+			return screw_count
+		"fancy_screw":
+			return fancy_screw_count
+		"screwdriver":
+			return screwdriver_count
+		"small_gear":
+			return small_gear_count
+		"large_gear":
+			return large_gear_count
+		"oil":
+			return oil_count
+		"wrench":
+			return wrench_count
+		_:
+			push_warning("Unbekannte Item-ID: " + item_id)
+			return 0
+
+
+# Prüfen, ob mindestens ein Exemplar vorhanden ist
+func has_item(item_id: String) -> bool:
+	return get_item_count(item_id) > 0
+
+
+# Gegenstände entfernen
+func remove_item(item_id: String, amount: int = 1) -> bool:
+	if amount <= 0:
+		return false
+
+	if get_item_count(item_id) < amount:
+		return false
+
+	match item_id:
+		"screw":
+			screw_count -= amount
+		"fancy_screw":
+			fancy_screw_count -= amount
+		"screwdriver":
+			screwdriver_count -= amount
+		"small_gear":
+			small_gear_count -= amount
+		"large_gear":
+			large_gear_count -= amount
+		"oil":
+			oil_count -= amount
+		"wrench":
+			wrench_count -= amount
+		_:
+			return false
+
+	return true
+
+
 # ==========================================
 # MOVING PLATFORM
 # ==========================================
@@ -234,3 +336,29 @@ func _yarn_command_activate_platform(platform_id: String) -> void:
 			return
 
 	push_warning("Yarn: Plattform nicht gefunden: " + platform_id)
+
+
+# Gegenstand aus der Spielwelt aufnehmen
+func _yarn_command_pickup_item(item_id: String, object_id: String) -> void:
+	for pickup in get_tree().get_nodes_in_group("pickups"):
+		if pickup.object_id == object_id:
+
+			if pickup.item_id != item_id:
+				push_warning("Pickup-ID stimmt nicht überein: " + object_id)
+				return
+
+			if add_item(item_id):
+				pickup.queue_free()
+				return
+
+			return
+
+	push_warning("Pickup nicht gefunden: " + object_id)
+
+
+# Gegenstände aus dem Inventar entfernen
+func _yarn_command_remove_item(item_id: String, amount: int = 1) -> void:
+	if not remove_item(item_id, amount):
+		push_warning(
+			"Inventar: Nicht genügend Exemplare von " + item_id
+		)

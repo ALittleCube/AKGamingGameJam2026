@@ -119,7 +119,6 @@ The panel for this door shows red and the following symbols - moon, triangle, ov
 -> triangle and overlapping circles
 	The sound of the pad rejects your input. Seems this one wasn't correct.
 	Remember, doors with a red panel require you to press the first and last button, blue means from left to right, every odd button has to be pressed while a green means the two buttons that need to be pressed are the second and the fourth, if theree is one, otherwise the first.
-
 ===
 
 title: Door_03
@@ -372,3 +371,68 @@ title: Wrench
 Not a step away from the air purifier yo see a wench lying around. A helpful tool for repairs.
 //add wrench>>
 ===
+
+
+
+
+
+//////////////////////////////
+//TEST
+//////////////////////////////
+
+title: Door0
+---
+A door. You try to open it.
+<<if get_item_count("screw") >= 2>>
+	You have both missing screws. You repair the door. And you hear that semething is moving now.
+	<<open_door Player "door_01">>
+	<<activate_platform Player "platform_01">>
+
+<<elseif has_item("screw")>>
+	At least you have one of the missing screws.
+
+<<else>>
+	You need to find the missig screws.
+
+<<endif>>
+
+===
+title: Door1
+---
+An open door. Nice.
+<<open_door Player "door_02">>
+
+===
+title: Door2
+---
+An open door. Nice.
+<<open_door Player "door_03">>
+
+===
+title: Door7
+---
+An open door. Lets go inside.
+<<open_door Player "door_08">>
+
+===
+
+title: PickupScrew0
+---
+You found a screw.
+
+<<pickup_item Player "screw" "screw_01">>
+
+===
+
+title: PickupScrew1
+---
+You found another screw.
+
+<<pickup_item Player "screw" "screw_02">>
+
+===
+
+//////////////////////////////
+//END TEST
+//////////////////////////////
+

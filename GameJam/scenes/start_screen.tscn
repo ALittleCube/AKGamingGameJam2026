@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cbubu421keag3"]
+
+[ext_resource type="Script" uid="uid://dyyud74w7h1io" path="res://scripts/start_screen.gd" id="1_he1sj"]
+[ext_resource type="Texture2D" uid="uid://cjhuxyvgtbc62" path="res://art/BasicMapLayout_FloorplanColoredBySuggestedArea.png" id="2_r2jwc"]
+[ext_resource type="Texture2D" uid="uid://bwyixm4adl1c5" path="res://art/tilesets/GameJamTiles.png" id="3_hm208"]
+
+[node name="StartScreen" type="Control" unique_id=1056745970]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 648.0
+script = ExtResource("1_he1sj")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1188821513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -1.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_r2jwc")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MainMenu" type="CenterContainer" parent="." unique_id=2080616719]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="VBoxContainer" parent="MainMenu" unique_id=732952920]
+layout_mode = 2
+alignment = 1
+
+[node name="TitleImage" type="TextureRect" parent="MainMenu/Menu" unique_id=1729253931]
+custom_minimum_size = Vector2(500, 150)
+layout_mode = 2
+texture = ExtResource("3_hm208")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="StartButton" type="Button" parent="MainMenu/Menu" unique_id=1759984628]
+layout_mode = 2
+text = "Start Game"
+
+[node name="CreditsButton" type="Button" parent="MainMenu/Menu" unique_id=984272041]
+layout_mode = 2
+text = "Credits"
+
+[node name="ExitButton" type="Button" parent="MainMenu/Menu" unique_id=931082233]
+layout_mode = 2
+text = "Exit"
+
+[node name="CreditsOverlay" type="Control" parent="." unique_id=1616986858]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundDim" type="ColorRect" parent="CreditsOverlay" unique_id=1996817898]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="CenterContainer" type="CenterContainer" parent="CreditsOverlay" unique_id=43957062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditsBox" type="PanelContainer" parent="CreditsOverlay/CenterContainer" unique_id=1214035840]
+custom_minimum_size = Vector2(800, 500)
+layout_mode = 2
+
+[node name="CreditsContent" type="VBoxContainer" parent="CreditsOverlay/CenterContainer/CreditsBox" unique_id=474636993]
+layout_mode = 2
+
+[node name="CreditsTitle" type="Label" parent="CreditsOverlay/CenterContainer/CreditsBox/CreditsContent" unique_id=268963167]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "CREDITS
+"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="Label" parent="CreditsOverlay/CenterContainer/CreditsBox/CreditsContent" unique_id=1900898926]
+layout_mode = 2
+text = "
+Game Developed by
+
+Ksenia Bazanova
+and
+Natalie Prestel
+
+Thank you for playing!
+
+
+"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="CreditsOverlay/CenterContainer/CreditsBox/CreditsContent" unique_id=238831620]
+layout_mode = 2
+text = "Back"

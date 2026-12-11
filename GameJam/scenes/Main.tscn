@@ -2,13 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://dhknhvp6ku8wk" path="res://scenes/player.tscn" id="1_elqb8"]
 [ext_resource type="TileSet" uid="uid://di1xx4hfi4h3a" path="res://art/tilesets/placeholder_tileset.tres" id="1_rvslj"]
-[ext_resource type="Script" uid="uid://cdnwn45mc41us" path="res://scripts/interactable.gd" id="3_0bbpv"]
-[ext_resource type="Texture2D" uid="uid://b0ayi8dsvs65s" path="res://art/characters/placeholder_engineer.png" id="4_rarhs"]
 [ext_resource type="PackedScene" uid="uid://poa4ahf0lh8v" path="res://scenes/moving_platform.tscn" id="5_vcsgt"]
 [ext_resource type="PackedScene" uid="uid://b5gpa1038lyqs" path="res://scenes/door.tscn" id="6_c01mt"]
+[ext_resource type="PackedScene" uid="uid://dw40i5he1hcq2" path="res://scenes/interactable_object.tscn" id="6_nxtc6"]
+[ext_resource type="Script" uid="uid://cmxx61ljwxaa" path="res://scripts/room_visibility.gd" id="7_lhr70"]
+[ext_resource type="PackedScene" uid="uid://b2kbtl1g6acje" path="res://scenes/pickup.tscn" id="7_nxtc6"]
+[ext_resource type="Shader" uid="uid://ctk2rt4lhf3m8" path="res://scripts/RoomVisibility.gdshader" id="7_q8u5g"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 20.0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nxtc6"]
+shader = ExtResource("7_q8u5g")
+shader_parameter/room_points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_starts = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_counts = PackedInt32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/room_count = 0
 
 [node name="Node" type="Node" unique_id=472277592]
 
@@ -26,105 +32,32 @@ tile_set = ExtResource("1_rvslj")
 
 [node name="MovingPlatform" parent="." unique_id=474127503 instance=ExtResource("5_vcsgt")]
 position = Vector2(-457, -420)
-
-[node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
-
-[node name="Researcher" type="Area2D" parent="." unique_id=156271214]
-position = Vector2(452, -144)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Researcher"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Researcher" unique_id=1544023893]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Researcher" unique_id=271827888]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="Researcher" unique_id=1534815991]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "Researcher"
-
-[node name="ResearchIntern" type="Area2D" parent="." unique_id=1159612920]
-position = Vector2(532, -387)
-script = ExtResource("3_0bbpv")
-dialogue_node = "ResearchIntern"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ResearchIntern" unique_id=199510228]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="ResearchIntern" unique_id=780790957]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="ResearchIntern" unique_id=1388412917]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "ResearchIntern"
-
-[node name="Engineer" type="Area2D" parent="." unique_id=1949020681]
-position = Vector2(-208, -283)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Engineer"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Engineer" unique_id=27380900]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="Engineer" unique_id=1393156480]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="Engineer" unique_id=1454410588]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "Engineer"
-
-[node name="PuzzleMachine1" type="Area2D" parent="." unique_id=1704087331]
-position = Vector2(-416, -566)
-script = ExtResource("3_0bbpv")
-dialogue_node = "Object0"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleMachine1" unique_id=1085246242]
-shape = SubResource("CircleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="PuzzleMachine1" unique_id=1677956796]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_rarhs")
-
-[node name="Label" type="Label" parent="PuzzleMachine1" unique_id=92059475]
-offset_left = -36.0
-offset_top = -45.0
-offset_right = 37.0
-offset_bottom = -22.0
-text = "PuzzleMachine1"
+travel_offset = Vector2(-325, 125)
 
 [node name="Doors" type="Node" parent="." unique_id=1061298890]
 
 [node name="Door" parent="Doors" unique_id=17363339 instance=ExtResource("6_c01mt")]
 position = Vector2(148, -198)
-dialogue_node = "Object0"
+dialogue_node = "Door0"
 
 [node name="InteractionArea" parent="Doors/Door" index="0" unique_id=804924301]
-dialogue_node = "Object0"
+dialogue_node = "Door0"
 
 [node name="Door2" parent="Doors" unique_id=452387552 instance=ExtResource("6_c01mt")]
 position = Vector2(338, -267)
+door_id = "door_02"
+dialogue_node = "Door1"
 
-[node name="CollisionShape2D" parent="Doors/Door2/Blocker" parent_id_path=PackedInt32Array(452387552, 1378877209) index="0" unique_id=1116725742]
-disabled = true
+[node name="InteractionArea" parent="Doors/Door2" index="0" unique_id=804924301]
+dialogue_node = "Door1"
 
 [node name="Door3" parent="Doors" unique_id=1301960300 instance=ExtResource("6_c01mt")]
 position = Vector2(20, -393)
+door_id = "door_03"
+dialogue_node = "Door2"
 
-[node name="CollisionShape2D" parent="Doors/Door3/Blocker" parent_id_path=PackedInt32Array(1301960300, 1378877209) index="0" unique_id=1116725742]
-disabled = true
+[node name="InteractionArea" parent="Doors/Door3" index="0" unique_id=804924301]
+dialogue_node = "Door2"
 
 [node name="Door4" parent="Doors" unique_id=1500966496 instance=ExtResource("6_c01mt")]
 position = Vector2(148, -539)
@@ -165,9 +98,17 @@ visible = true
 
 [node name="Door8" parent="Doors" unique_id=121014885 instance=ExtResource("6_c01mt")]
 position = Vector2(113, -97)
+door_id = "door_08"
+dialogue_node = "Door7"
+
+[node name="InteractionArea" parent="Doors/Door8" index="0" unique_id=804924301]
+dialogue_node = "Door7"
 
 [node name="CollisionShape2D" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="0" unique_id=1116725742]
 disabled = true
+
+[node name="CollisionShape2D2" parent="Doors/Door8/Blocker" parent_id_path=PackedInt32Array(121014885, 1378877209) index="1" unique_id=907814516]
+disabled = false
 
 [node name="Sprite2D" parent="Doors/Door8" index="2" unique_id=1060452523]
 visible = false
@@ -175,8 +116,108 @@ visible = false
 [node name="Sprite2D2" parent="Doors/Door8" index="3" unique_id=912231544]
 visible = true
 
+[node name="Items" type="Node" parent="." unique_id=1296900656]
+
+[node name="Screw1" parent="Items" unique_id=1736956799 instance=ExtResource("7_nxtc6")]
+position = Vector2(630, -219)
+dialogue_node = "PickupScrew0"
+
+[node name="Screw2" parent="Items" unique_id=1316081900 instance=ExtResource("7_nxtc6")]
+position = Vector2(681, -355)
+object_id = "screw_02"
+dialogue_node = "PickupScrew1"
+
+[node name="NPCs" type="Node" parent="." unique_id=23469532]
+
+[node name="Researcher" parent="NPCs" unique_id=1226488315 instance=ExtResource("6_nxtc6")]
+position = Vector2(496, -164)
+
+[node name="ResearchIntern" parent="NPCs" unique_id=1702719188 instance=ExtResource("6_nxtc6")]
+position = Vector2(504, -424)
+dialogue_node = "ResearchIntern"
+
+[node name="Label" parent="NPCs/ResearchIntern" index="2" unique_id=1113051845]
+text = "ResearchIntern"
+
+[node name="Engineer" parent="NPCs" unique_id=634264508 instance=ExtResource("6_nxtc6")]
+position = Vector2(-143, -290)
+dialogue_node = "Engineer"
+
+[node name="Label" parent="NPCs/Engineer" index="2" unique_id=1113051845]
+text = "Engineer"
+
+[node name="Machines" type="Node" parent="." unique_id=636277618]
+
+[node name="Machine1" parent="Machines" unique_id=764082196 instance=ExtResource("6_nxtc6")]
+position = Vector2(-477, -523)
+dialogue_node = "Object0"
+
+[node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
+text = "Machine1"
+
+[node name="RoomVisibility" type="Node2D" parent="." unique_id=1466681256]
+script = ExtResource("7_lhr70")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="RoomVisibility" unique_id=1070139540]
+
+[node name="Darkness" type="ColorRect" parent="RoomVisibility/CanvasLayer" unique_id=1665918653]
+z_index = 100
+z_as_relative = false
+material = SubResource("ShaderMaterial_nxtc6")
+offset_left = -1276.0
+offset_top = -1043.0
+offset_right = 1240.0
+offset_bottom = 706.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Rooms" type="Node2D" parent="RoomVisibility" unique_id=1562543395]
+position = Vector2(-1276, -1043)
+
+[node name="Room01" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1662602523]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1083, 988, 1084, 1002, 1340, 1097, 1543, 1023, 1543, 963, 1269, 875, 1265, 919)
+
+[node name="Room02" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=2142880092]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1261, 869, 1267, 929, 1540, 1028, 2256, 761, 2254, 706, 1987, 605)
+
+[node name="Room03" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1866139374]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1146, 831, 1345, 908, 1543, 828, 1538, 784, 1345, 714, 1144, 786)
+
+[node name="Room04" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=488624060]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1199, 705, 1534, 830, 1727, 758, 1724, 693, 1402, 583, 1200, 644)
+
+[node name="Room05" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=425821532]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1523, 680, 1734, 755, 1983, 658, 1985, 610, 1791, 544, 1523, 637)
+
+[node name="Room06" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=2065489518]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(1265, 581, 1527, 683, 1789, 586, 1790, 540, 1516, 436, 1266, 528)
+
+[node name="Room07" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=886073883]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(827, 757, 1083, 854, 1341, 757, 1342, 693, 1106, 613, 820, 710)
+
+[node name="Room08" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=537973401]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(432, 664, 696, 808, 1536, 489, 1536, 445, 1194, 310, 425, 612)
+
+[node name="Room09" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1803216679]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(113, 826, 697, 1052, 969, 949, 970, 905, 697, 809, 831, 756, 602, 558, 305, 666, 305, 704, 325, 712, 116, 783)
+
+[node name="Room10" type="Polygon2D" parent="RoomVisibility/Rooms" unique_id=1862615119]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(561, 266, 1023, 439, 1215, 366, 1214, 317, 763, 150, 563, 221)
+
+[node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
+z_index = 101
+
 [editable path="MovingPlatform"]
-[editable path="Player"]
 [editable path="Doors/Door"]
 [editable path="Doors/Door2"]
 [editable path="Doors/Door3"]
@@ -185,3 +226,10 @@ visible = true
 [editable path="Doors/Door6"]
 [editable path="Doors/Door7"]
 [editable path="Doors/Door8"]
+[editable path="Items/Screw1"]
+[editable path="Items/Screw2"]
+[editable path="NPCs/Researcher"]
+[editable path="NPCs/ResearchIntern"]
+[editable path="NPCs/Engineer"]
+[editable path="Machines/Machine1"]
+[editable path="Player"]

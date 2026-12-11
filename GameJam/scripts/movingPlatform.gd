@@ -30,6 +30,7 @@ var frame_motion: Vector2 = Vector2.ZERO
 
 @onready var passenger_area: Area2D = $PassengerArea
 @onready var passenger_shape: CollisionShape2D = $PassengerArea/CollisionShape2D
+@onready var edge_boundary: CollisionPolygon2D = $EdgeBoundaryOnOff
 
 
 func _ready() -> void:
@@ -44,14 +45,22 @@ func _ready() -> void:
 	# Anfangszustand
 	visible = false
 	$CollisionShape2D.disabled = true
-	# Die Plattform selbst blockiert den Player nicht.
-	# Die PassengerArea übernimmt die Erkennung.
+	# Die Plattform liegt auf Collision Layer 3
+	# Dadurch kann Godot sie als bewegliche Plattform erkennen
+	# Die Plattform selbst blockiert den Player nicht
 	collision_layer = 0
-	#set_collision_layer_value(3, true) #wenn diese Zeile aktiv ist, dann wird spieler blockiert, aber fährt mit plattform mit
+	#wenn diese Zeile aktiv ist, dann wird spieler blockiert, aber fährt mit plattform mit
+	set_collision_layer_value(3, true)
+	# Die Plattform muss den Player nicht selbst erkennen.
 	collision_mask = 0
 	
 	#temporär zum testen
 	#activate_platform()
+	
+	# Die normale Plattform-Kollision bleibt für diesen Test deaktiviert.
+	$CollisionShape2D.disabled = true
+	# Die Kantenbegrenzung ist zunächst ausgeschaltet.
+	edge_boundary.disabled = true
 	
 	passenger_area.monitoring = false
 	# PassengerArea-Signale verbinden
@@ -71,8 +80,15 @@ func activate_platform() -> void:
 	is_active = true
 	visible = true
 
-	$CollisionShape2D.set_deferred("disabled", false)
 	passenger_area.set_deferred("monitoring", true)
+	
+	#$CollisionShape2D.set_deferred("disabled", false)
+	# Normale Plattform-Kollision bleibt deaktiviert.
+	$CollisionShape2D.set_deferred("disabled", true)
+
+	# Anfangspause: Spieler kann zunächst auf die Plattform steigen.
+	pause_timer = endpoint_pause
+	edge_boundary.set_deferred("disabled", true)
 
 
 # ==========================================
@@ -95,8 +111,8 @@ func _on_passenger_exited(body: Node2D) -> void:
 # PLATTFORMBEWEGUNG ABFRAGEN
 # ==========================================
 
-func get_frame_motion() -> Vector2:
-	return frame_motion
+#func get_frame_motion() -> Vector2:
+	#return frame_motion
 
 
 # ==========================================
@@ -172,12 +188,17 @@ func _physics_process(delta: float) -> void:
 	frame_motion = Vector2.ZERO
 
 	if not is_active:
+		edge_boundary.set_deferred("disabled", true)
 		return
 
-	# Während der Wartezeit stillstehen
+	# Am Endpunkt = warten + Kantenbegrenzung ausschalten, damit Auf- und Absteigen möglich ist
 	if pause_timer > 0.0:
+		edge_boundary.set_deferred("disabled", true)
 		pause_timer = maxf(0.0, pause_timer - delta)
 		return
+
+	# Während Fahrt = Kantenbegrenzung einschalten
+	edge_boundary.set_deferred("disabled", false)
 
 	var target_position: Vector2
 
@@ -206,6 +227,9 @@ func _physics_process(delta: float) -> void:
 		moving_to_end = not moving_to_end
 		# Pause starten
 		pause_timer = endpoint_pause
+		# An der Endposition Kantenbegrenzung ausschalten
+		edge_boundary.set_deferred("disabled", true)
+
 
 ##########################
 
