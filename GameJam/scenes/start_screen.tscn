@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cbubu421keag3"]
 
 [ext_resource type="Script" uid="uid://dyyud74w7h1io" path="res://scripts/start_screen.gd" id="1_he1sj"]
-[ext_resource type="Texture2D" uid="uid://cjhuxyvgtbc62" path="res://art/BasicMapLayout_FloorplanColoredBySuggestedArea.png" id="2_r2jwc"]
+[ext_resource type="Texture2D" uid="uid://bmp5elt2tvbfy" path="res://art/TitleScreen.png" id="2_he1sj"]
 [ext_resource type="Texture2D" uid="uid://bwyixm4adl1c5" path="res://art/tilesets/GameJamTiles.png" id="3_hm208"]
 
 [node name="StartScreen" type="Control" unique_id=1056745970]
@@ -16,13 +16,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 1.0
-offset_top = -1.0
-offset_bottom = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_r2jwc")
+texture = ExtResource("2_he1sj")
 expand_mode = 1
 stretch_mode = 6
 
@@ -39,6 +39,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="TitleImage" type="TextureRect" parent="MainMenu/Menu" unique_id=1729253931]
+visible = false
 custom_minimum_size = Vector2(500, 150)
 layout_mode = 2
 texture = ExtResource("3_hm208")

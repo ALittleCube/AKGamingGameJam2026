@@ -3,6 +3,10 @@ extends CharacterBody2D
 
 # Yarn Spinner
 @onready var yarn_dialogue_runner: YarnDialogueRunner = $YarnDialogueRunner
+# Animated Sprite
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+#========
+
 
 # Interaktionsbereich und Hinweis
 @onready var interaction_area: Area2D = $InteractionArea
@@ -86,7 +90,8 @@ func _physics_process(delta: float) -> void:
 			"move_up",
 			"move_down"
 		)
-
+		
+		
 		# Normale WASD-Eingabe in isometrische Richtung umrechnen
 		#W = oben rechts; A = oben links; S = unten links; D = unten rechts
 		var iso_direction := Vector2(
@@ -96,10 +101,25 @@ func _physics_process(delta: float) -> void:
 
 		# Diagonale Bewegungen normalisieren
 		iso_direction = iso_direction.normalized()
-
+		
+		
+		#=====================================
+		# call anim
+		#=====================================
+		play_anim(input_direction)
+		#=====================================
+		
+		
 		# Bewegung festlegen
 		desired_velocity = iso_direction * SPEED
-
+	
+	
+	#=======================================
+	# when no anim
+	#=======================================
+	if !can_move:
+		play_anim(Vector2.ZERO)
+	#=======================================
 
 	# ======================================
 	# 3. NICHT ÜBER DEN PLATTFAND LAUFEN
@@ -386,3 +406,18 @@ func _yarn_command_remove_item(item_id: String, amount: int = 1) -> void:
 		push_warning(
 			"Inventar: Nicht genügend Exemplare von " + item_id
 		)
+
+
+# ================================================
+# walking anim
+# ================================================
+func play_anim(dir: Vector2) -> void:
+	if dir.x != 0:
+		animated_sprite_2d.flip_h = dir.x < 0
+		animated_sprite_2d.play("walk_side")
+	elif dir.y < 0:
+		animated_sprite_2d.play("walk_back")
+	elif dir.y > 0:
+		animated_sprite_2d.play("walk_front")
+	else:
+		animated_sprite_2d.play("idle")

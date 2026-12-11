@@ -8,6 +8,11 @@
 [ext_resource type="Script" uid="uid://cmxx61ljwxaa" path="res://scripts/room_visibility.gd" id="7_lhr70"]
 [ext_resource type="PackedScene" uid="uid://b2kbtl1g6acje" path="res://scenes/pickup.tscn" id="7_nxtc6"]
 [ext_resource type="Shader" uid="uid://ctk2rt4lhf3m8" path="res://scripts/RoomVisibility.gdshader" id="7_q8u5g"]
+[ext_resource type="Texture2D" uid="uid://bvk2gm8r3mw4h" path="res://art/objects/Item.png" id="7_wp0k4"]
+[ext_resource type="Texture2D" uid="uid://bghehlq14nhjg" path="res://art/characters/NPC.png" id="8_lhr70"]
+[ext_resource type="Texture2D" uid="uid://c1f7dou3fcljf" path="res://art/characters/Construct.png" id="9_wp0k4"]
+[ext_resource type="Texture2D" uid="uid://brodix4j0gk0b" path="res://art/objects/Machine1.png" id="11_qmy6f"]
+[ext_resource type="Texture2D" uid="uid://1txopbyshsmc" path="res://art/objects/Machine2.png" id="12_mwfav"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nxtc6"]
 shader = ExtResource("7_q8u5g")
@@ -188,10 +193,20 @@ visible = true
 position = Vector2(-11, -253)
 dialogue_node = "Screw_01"
 
+[node name="Sprite2D" parent="Items/Screw1" index="0" unique_id=1783753604]
+position = Vector2(0.49999905, 4.7683716e-06)
+scale = Vector2(0.07, 0.093333386)
+texture = ExtResource("7_wp0k4")
+
 [node name="Screw2" parent="Items" unique_id=1316081900 instance=ExtResource("7_nxtc6")]
 position = Vector2(144, -344)
 object_id = "screw_02"
 dialogue_node = "Screw_02"
+
+[node name="Sprite2D" parent="Items/Screw2" index="0" unique_id=1783753604]
+position = Vector2(0.5000013, 0.49999636)
+scale = Vector2(0.056666724, 0.070000045)
+texture = ExtResource("7_wp0k4")
 
 [node name="Screwdriver" parent="Items" unique_id=1386429048 instance=ExtResource("7_nxtc6")]
 position = Vector2(625, -218)
@@ -199,11 +214,21 @@ object_id = "screwdriver_01"
 item_id = "screwdriver"
 dialogue_node = "Screwdriver"
 
+[node name="Sprite2D" parent="Items/Screwdriver" index="0" unique_id=1783753604]
+position = Vector2(-0.49999237, 1.9999924)
+scale = Vector2(0.06333323, 0.06666666)
+texture = ExtResource("7_wp0k4")
+
 [node name="FancyScrew" parent="Items" unique_id=730325814 instance=ExtResource("7_nxtc6")]
 position = Vector2(-201, -267)
 object_id = "fancy_screw_01"
 item_id = "fancy_screw"
 dialogue_node = "Special_Screw"
+
+[node name="Sprite2D" parent="Items/FancyScrew" index="0" unique_id=1783753604]
+position = Vector2(-0.5, 1.4999998)
+scale = Vector2(0.05666668, 0.07000002)
+texture = ExtResource("7_wp0k4")
 
 [node name="LargeGear" parent="Items" unique_id=1477806183 instance=ExtResource("7_nxtc6")]
 position = Vector2(460, -415)
@@ -211,11 +236,21 @@ object_id = "gear_01"
 item_id = "large_gear"
 dialogue_node = "Gear_01"
 
+[node name="Sprite2D" parent="Items/LargeGear" index="0" unique_id=1783753604]
+position = Vector2(-1.0000126, 0.4999918)
+scale = Vector2(0.06000013, 0.063333325)
+texture = ExtResource("7_wp0k4")
+
 [node name="Small_Gear" parent="Items" unique_id=1673455042 instance=ExtResource("7_nxtc6")]
 position = Vector2(-314, -443)
 object_id = "gear_02"
 item_id = "small_gear"
 dialogue_node = "Gear_02"
+
+[node name="Sprite2D" parent="Items/Small_Gear" index="0" unique_id=1783753604]
+position = Vector2(-0.49998522, 1.999995)
+scale = Vector2(0.070000015, 0.06666676)
+texture = ExtResource("7_wp0k4")
 
 [node name="Oil" parent="Items" unique_id=1065687488 instance=ExtResource("7_nxtc6")]
 position = Vector2(347, -502)
@@ -223,11 +258,21 @@ object_id = "oil_01"
 item_id = "oil"
 dialogue_node = "Oil"
 
+[node name="Sprite2D" parent="Items/Oil" index="0" unique_id=1783753604]
+position = Vector2(-2.4999948, 0.9999943)
+scale = Vector2(0.069999866, 0.060000136)
+texture = ExtResource("7_wp0k4")
+
 [node name="Wrench" parent="Items" unique_id=1929993386 instance=ExtResource("7_nxtc6")]
 position = Vector2(-715, -122)
 object_id = "wrench_01"
 item_id = "wrench"
 dialogue_node = "Wrench"
+
+[node name="Sprite2D" parent="Items/Wrench" index="0" unique_id=1783753604]
+position = Vector2(1.0000191, 0.5000019)
+scale = Vector2(0.07333331, 0.076666676)
+texture = ExtResource("7_wp0k4")
 
 [node name="Note1" parent="Items" unique_id=1073506395 instance=ExtResource("7_nxtc6")]
 position = Vector2(602, -317)
@@ -235,16 +280,31 @@ object_id = "note_01"
 item_id = "note"
 dialogue_node = "Note_01"
 
+[node name="Sprite2D" parent="Items/Note1" index="0" unique_id=1783753604]
+position = Vector2(-1.7166138e-05, 0.99999046)
+scale = Vector2(0.066666625, 0.073333345)
+texture = ExtResource("7_wp0k4")
+
 [node name="Note2" parent="Items" unique_id=889748881 instance=ExtResource("7_nxtc6")]
 position = Vector2(155, -459)
 object_id = "note_02"
 item_id = "note"
 dialogue_node = "Note_02"
 
+[node name="Sprite2D" parent="Items/Note2" index="0" unique_id=1783753604]
+position = Vector2(-0.5000024, 0.4999919)
+scale = Vector2(0.06999998, 0.07666674)
+texture = ExtResource("7_wp0k4")
+
 [node name="NPCs" type="Node" parent="." unique_id=23469532]
 
 [node name="Researcher" parent="NPCs" unique_id=1226488315 instance=ExtResource("6_nxtc6")]
 position = Vector2(-291, -323)
+
+[node name="Sprite2D" parent="NPCs/Researcher" index="1" unique_id=1977551756]
+position = Vector2(2, 1)
+scale = Vector2(0.18666667, 0.19333333)
+texture = ExtResource("8_lhr70")
 
 [node name="Label" parent="NPCs/Researcher" index="2" unique_id=1113051845]
 metadata/_edit_use_anchors_ = true
@@ -252,6 +312,9 @@ metadata/_edit_use_anchors_ = true
 [node name="ResearchIntern" parent="NPCs" unique_id=1702719188 instance=ExtResource("6_nxtc6")]
 position = Vector2(-96, -328)
 dialogue_node = "ResearchIntern"
+
+[node name="Sprite2D" parent="NPCs/ResearchIntern" index="1" unique_id=1977551756]
+texture = ExtResource("8_lhr70")
 
 [node name="Label" parent="NPCs/ResearchIntern" index="2" unique_id=1113051845]
 text = "ResearchIntern"
@@ -261,6 +324,9 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(277, -447)
 dialogue_node = "Engineer"
 
+[node name="Sprite2D" parent="NPCs/Engineer" index="1" unique_id=1977551756]
+texture = ExtResource("8_lhr70")
+
 [node name="Label" parent="NPCs/Engineer" index="2" unique_id=1113051845]
 text = "Engineer"
 metadata/_edit_use_anchors_ = true
@@ -269,7 +335,11 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(-561, -124)
 dialogue_node = "Construct"
 
+[node name="Sprite2D" parent="NPCs/Construct" index="1" unique_id=1977551756]
+texture = ExtResource("9_wp0k4")
+
 [node name="Label" parent="NPCs/Construct" index="2" unique_id=1113051845]
+text = "Construct"
 metadata/_edit_use_anchors_ = true
 
 [node name="Machines" type="Node" parent="." unique_id=636277618]
@@ -277,6 +347,11 @@ metadata/_edit_use_anchors_ = true
 [node name="Machine1" parent="Machines" unique_id=764082196 instance=ExtResource("6_nxtc6")]
 position = Vector2(-481, -486)
 dialogue_node = "Platform_Control"
+
+[node name="Sprite2D" parent="Machines/Machine1" index="1" unique_id=1977551756]
+position = Vector2(12.99999, -5.4836273e-06)
+scale = Vector2(0.3066666, 0.32000002)
+texture = ExtResource("11_qmy6f")
 
 [node name="Label" parent="Machines/Machine1" index="2" unique_id=1113051845]
 text = "Machine1"
@@ -286,12 +361,25 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(-944, -194)
 dialogue_node = "Air_Purifier"
 
+[node name="Sprite2D" parent="Machines/Machine2" index="1" unique_id=1977551756]
+position = Vector2(1.5, 8.500003)
+scale = Vector2(0.21666668, 0.20999996)
+texture = ExtResource("12_mwfav")
+
 [node name="Label" parent="Machines/Machine2" index="2" unique_id=1113051845]
 text = "Machine1"
 metadata/_edit_use_anchors_ = true
 
 [node name="Player" parent="." unique_id=933215147 instance=ExtResource("1_elqb8")]
 z_index = 101
+
+[node name="Sprite2D" parent="Player" index="4" unique_id=699418713]
+visible = false
+texture = ExtResource("9_wp0k4")
+
+[node name="AnimatedSprite2D" parent="Player" index="6" unique_id=935220349]
+position = Vector2(-0.4999988, -12.5)
+scale = Vector2(0.17, 0.17666666)
 
 [editable path="MovingPlatform"]
 [editable path="Doors/Door"]
