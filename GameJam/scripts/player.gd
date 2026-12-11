@@ -19,6 +19,12 @@ var small_gear_count: int = 0
 var large_gear_count: int = 0
 var oil_count: int = 0
 var wrench_count: int = 0
+#######
+#for note interaction
+##########
+var note_count: int = 0
+##########
+
 
 # Bewegung
 #Geschwindigkeit des Spielers
@@ -221,6 +227,12 @@ func add_item(item_id: String, amount: int = 1) -> bool:
 			oil_count += amount
 		"wrench":
 			wrench_count += amount
+		########
+		#for note interaction
+		##########
+		"note":
+			note_count += amount
+		#########
 		_:
 			push_warning("Unbekannte Item-ID: " + item_id)
 			return false
@@ -245,6 +257,12 @@ func get_item_count(item_id: String) -> int:
 			return oil_count
 		"wrench":
 			return wrench_count
+		########
+		#for note interaction
+		##########
+		"note":
+			return note_count
+		#########
 		_:
 			push_warning("Unbekannte Item-ID: " + item_id)
 			return 0
@@ -278,6 +296,12 @@ func remove_item(item_id: String, amount: int = 1) -> bool:
 			oil_count -= amount
 		"wrench":
 			wrench_count -= amount
+		########
+		#for note interaction
+		##########
+		"note":
+			note_count -= amount
+		#########
 		_:
 			return false
 
